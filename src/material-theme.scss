@@ -1,61 +1,64 @@
+@use 'sass:map';
+@use './styles/palettes';
 @use './styles/theme' as app-theme;
 
+// One theme for both schemes: Material emits light-dark() values, so the
+// root `color-scheme` picks the scheme. With no class the system decides;
+// ThemeService adds a class when the visitor picks one.
 html {
+  @include app-theme.app-theme;
+
   min-height: 100%;
+  color-scheme: light dark;
 
-  @include app-theme.app-theme(dark);
+  // Sharp, squared shapes across every Material component.
+  --mat-sys-corner-extra-small: 0;
+  --mat-sys-corner-extra-small-top: 0;
+  --mat-sys-corner-small: 0;
+  --mat-sys-corner-medium: 0;
+  --mat-sys-corner-large: 0;
+  --mat-sys-corner-large-top: 0;
+  --mat-sys-corner-large-end: 0;
+  --mat-sys-corner-large-start: 0;
+  --mat-sys-corner-extra-large: 0;
+  --mat-sys-corner-extra-large-top: 0;
+  --mat-sys-corner-full: 0;
 
-  color-scheme: dark;
+  // Solid surfaces: no glass, no transparency.
+  --portfolio-app-background: var(--mat-sys-surface);
+  --portfolio-glass-surface: var(--mat-sys-surface-container-low);
+  --portfolio-glass-surface-strong: var(--mat-sys-surface-container);
+  --portfolio-glass-outline: var(--mat-sys-outline-variant);
+  --portfolio-focus-ring: var(--mat-sys-primary);
+  --portfolio-icon-surface: var(--mat-sys-primary-container);
+  --portfolio-island-surface: var(--mat-sys-surface-container-low);
+  --portfolio-island-surface-hover: var(--mat-sys-surface-container-high);
+  --portfolio-card-surface: var(--mat-sys-surface-container-low);
+  --portfolio-chip-surface: var(--mat-sys-surface-container-high);
+  --portfolio-dialog-surface: var(--mat-sys-surface-container);
+  --portfolio-depth-shadow: transparent;
+
+  // Type and motion.
+  --portfolio-display-font: 'Instrument Serif', 'Iowan Old Style', georgia, serif;
+  --portfolio-mono-font: 'JetBrains Mono', ui-monospace, 'SF Mono', consolas, monospace;
+  --portfolio-ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --portfolio-ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --portfolio-duration: 700ms;
+
+  // Golden sunset accent for thin lines and numbers, one tone deeper on
+  // light backgrounds so it keeps its contrast.
+  --portfolio-accent-line: light-dark(
+    #{map.get(palettes.$tertiary-palette, 60)},
+    #{map.get(palettes.$tertiary-palette, 70)}
+  );
 }
 
 html.app-theme-dark {
   color-scheme: dark;
-
-  @include app-theme.app-theme(dark);
-
-  --portfolio-app-background: radial-gradient(
-      circle at top left,
-      color-mix(in srgb, var(--mat-sys-primary) 12%, transparent),
-      transparent 34%
-    ),
-    radial-gradient(circle at top right, color-mix(in srgb, var(--mat-sys-tertiary) 14%, transparent), transparent 32%),
-    var(--mat-sys-surface);
-  --portfolio-glass-surface: color-mix(in srgb, var(--mat-sys-surface-container) 32%, transparent);
-  --portfolio-glass-surface-strong: color-mix(in srgb, var(--mat-sys-surface-container-high) 42%, transparent);
-  --portfolio-glass-outline: color-mix(in srgb, var(--mat-sys-outline-variant) 42%, transparent);
-  --portfolio-focus-ring: color-mix(in srgb, var(--mat-sys-primary) 70%, transparent);
-  --portfolio-icon-surface: color-mix(in srgb, var(--mat-sys-primary-container) 18%, transparent);
-  --portfolio-island-surface: color-mix(in srgb, var(--mat-sys-surface-container-high) 20%, transparent);
-  --portfolio-island-surface-hover: color-mix(in srgb, var(--mat-sys-primary) 14%, transparent);
-  --portfolio-card-surface: color-mix(in srgb, var(--mat-sys-surface-container-high) 24%, transparent);
-  --portfolio-chip-surface: color-mix(in srgb, var(--mat-sys-on-surface) 7%, transparent);
-  --portfolio-dialog-surface: color-mix(in srgb, var(--mat-sys-surface-container-high) 44%, transparent);
-  --portfolio-depth-shadow: color-mix(in srgb, var(--mat-sys-scrim) 16%, transparent);
 }
 
 html.app-theme-light {
   color-scheme: light;
-
-  @include app-theme.app-theme(light);
-
-  --portfolio-app-background: radial-gradient(
-      circle at top left,
-      color-mix(in srgb, var(--mat-sys-primary) 12%, transparent),
-      transparent 34%
-    ),
-    radial-gradient(circle at top right, color-mix(in srgb, var(--mat-sys-tertiary) 10%, transparent), transparent 32%),
-    var(--mat-sys-surface);
-  --portfolio-glass-surface: color-mix(in srgb, var(--mat-sys-surface-container-low) 34%, transparent);
-  --portfolio-glass-surface-strong: color-mix(in srgb, var(--mat-sys-surface-container) 46%, transparent);
-  --portfolio-glass-outline: color-mix(in srgb, var(--mat-sys-outline-variant) 44%, transparent);
-  --portfolio-focus-ring: color-mix(in srgb, var(--mat-sys-primary) 62%, transparent);
-  --portfolio-icon-surface: color-mix(in srgb, var(--mat-sys-primary-container) 20%, transparent);
-  --portfolio-island-surface: color-mix(in srgb, var(--mat-sys-surface-container) 24%, transparent);
-  --portfolio-island-surface-hover: color-mix(in srgb, var(--mat-sys-primary) 12%, transparent);
-  --portfolio-card-surface: color-mix(in srgb, var(--mat-sys-surface-container) 28%, transparent);
-  --portfolio-chip-surface: color-mix(in srgb, var(--mat-sys-on-surface) 6%, transparent);
-  --portfolio-dialog-surface: color-mix(in srgb, var(--mat-sys-surface-container) 50%, transparent);
-  --portfolio-depth-shadow: color-mix(in srgb, var(--mat-sys-scrim) 12%, transparent);
 }
 
 body {

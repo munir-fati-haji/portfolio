@@ -1,27 +1,137 @@
 @reference '../../../styles.css';
 
-.case-study__section {
-  @apply mx-auto grid max-w-7xl gap-4 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-10 xl:px-12;
+:host {
+  --case-study-band: var(--mat-sys-surface-container-low);
+
+  @apply block w-full;
+
+  background: var(--case-study-band);
+}
+
+.case-study__inner {
+  @apply mx-auto grid w-full max-w-7xl grid-cols-1 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-12 lg:gap-x-10 lg:px-12 lg:py-36;
+}
+
+.case-study__opening {
+  @apply min-w-0 lg:col-span-5;
 }
 
 .case-study__header {
-  @apply mb-4 lg:row-span-2 lg:mb-0;
+  @apply lg:sticky lg:top-32;
 }
 
-.case-study__stepper,
-.case-study__result-card {
-  @apply min-w-0;
+/* A long-read: each step hangs off one thin sunset line that draws itself in. */
+.case-study__steps {
+  @apply relative m-0 mt-16 min-w-0 list-none p-0 lg:col-span-7 lg:mt-0;
+}
+
+.case-study__steps::before {
+  @apply absolute top-6 bottom-6 left-[2rem] w-px origin-top sm:left-[3rem] lg:left-[4.25rem];
+
+  content: '';
+  background: var(--portfolio-accent-line);
+  transform: scaleY(var(--case-study-line-progress, 0));
+  transition: transform 1800ms var(--portfolio-ease-out) 300ms;
+}
+
+:host(.reveal--visible) {
+  --case-study-line-progress: 1;
+}
+
+.case-study__step {
+  @apply relative grid grid-cols-[4rem_minmax(0,1fr)] gap-x-5 pb-16 sm:grid-cols-[6rem_minmax(0,1fr)] sm:gap-x-8 sm:pb-20 lg:grid-cols-[8.5rem_minmax(0,1fr)] lg:gap-x-10;
+}
+
+.case-study__step:last-child {
+  @apply pb-0;
+}
+
+/* Outlined numerals: the fill is the band colour, so the line threads behind them. */
+.case-study__numeral {
+  @apply relative z-10 justify-self-center text-[4.5rem] leading-[0.85] sm:text-[6.5rem] lg:text-[8.5rem];
+
+  background: var(--case-study-band);
+  color: var(--mat-sys-primary);
+  font-family: var(--portfolio-display-font);
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+  -webkit-text-fill-color: var(--case-study-band);
+  -webkit-text-stroke: 1.5px var(--mat-sys-primary);
+  padding-block: 0.5rem;
+  transition: -webkit-text-fill-color 500ms var(--portfolio-ease-out);
+}
+
+.case-study__step:hover .case-study__numeral {
+  -webkit-text-fill-color: var(--mat-sys-primary);
+}
+
+.case-study__step-text {
+  @apply min-w-0 pt-3 sm:pt-6 lg:pt-8;
+}
+
+.case-study__step-meta {
+  @apply m-0 mb-3 text-xs uppercase tracking-[0.24em];
+
+  color: var(--portfolio-accent-line);
+  font-family: var(--portfolio-mono-font);
+}
+
+.case-study__step-title {
+  @apply m-0 text-4xl leading-[1.05] sm:text-5xl;
+
+  color: var(--mat-sys-on-surface);
+  font-family: var(--portfolio-display-font);
+  font-weight: 400;
+}
+
+.case-study__step-body {
+  @apply m-0 mt-4 max-w-[34rem] text-base leading-8 sm:text-lg;
+
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.case-study__result {
+  @apply m-0 mt-24 min-w-0 pt-10 sm:mt-32 lg:col-span-10 lg:col-start-2 lg:mt-40 lg:pt-14;
+
+  border-top: 1px solid var(--mat-sys-outline-variant);
 }
 
 .case-study__result-label {
-  @apply text-sm font-medium;
+  @apply mb-6 flex items-center gap-4 text-xs uppercase tracking-[0.28em];
 
+  color: var(--mat-sys-primary);
+  font-family: var(--portfolio-mono-font);
+}
+
+.case-study__result-label::before {
+  @apply inline-block h-px w-10;
+
+  content: '';
+  background: var(--portfolio-accent-line);
+}
+
+.case-study__quote {
+  @apply m-0 text-[2.25rem] leading-[1.1] sm:text-6xl lg:text-7xl;
+
+  color: var(--mat-sys-on-surface);
+  font-family: var(--portfolio-display-font);
+  font-style: italic;
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+.case-study__quote-lead {
+  font-style: normal;
   color: var(--mat-sys-primary);
 }
 
-.case-study__step-text,
-.case-study__result-text {
-  @apply mt-2 text-sm leading-6;
+@media (prefers-reduced-motion: reduce) {
+  .case-study__steps::before {
+    transform: none;
+    transition: none;
+  }
 
-  color: var(--mat-sys-on-surface-variant);
+  .case-study__numeral {
+    transition: none;
+  }
 }

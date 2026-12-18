@@ -1,0 +1,211 @@
+@reference '../../../../../styles.css';
+
+@keyframes hero-postcard-settle {
+  from {
+    opacity: 0;
+    transform: translateY(2.5rem) rotate(-4deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// The top card flies off to the left, then tucks in at the back.
+@keyframes hero-postcard-toss {
+  0% {
+    z-index: 10;
+    opacity: 1;
+    transform: rotate(-2deg);
+  }
+
+  45% {
+    z-index: 10;
+    opacity: 1;
+    transform: translate(-70%, -4%) rotate(-16deg);
+  }
+
+  55% {
+    z-index: 0;
+  }
+
+  100% {
+    z-index: 0;
+    opacity: 0;
+    transform: rotate(0deg);
+  }
+}
+
+// An idle nudge, so the stack reads as something you can pick up.
+@keyframes hero-postcard-nudge {
+  0%,
+  14%,
+  100% {
+    transform: rotate(-2deg);
+  }
+
+  4% {
+    transform: translateX(-0.75rem) rotate(-6deg);
+  }
+
+  9% {
+    transform: translateX(0.25rem) rotate(0deg);
+  }
+}
+
+@keyframes hero-postcard-point {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  50% {
+    transform: translateX(-0.375rem);
+  }
+}
+
+:host {
+  @apply relative block p-2;
+
+  animation: hero-postcard-settle 1200ms var(--portfolio-ease-out) 900ms both;
+}
+
+.hero-postcard__stack {
+  @apply relative grid h-[27rem] w-full select-none place-items-center sm:h-[32rem];
+
+  --postcard-photo-max-height: 22.5rem;
+
+  touch-action: pan-y;
+}
+
+// Each card is a polaroid: white border, image, room at the bottom.
+.hero-postcard__card {
+  @apply relative col-start-1 row-start-1 m-0 block max-w-full cursor-pointer border border-solid p-2.5 pb-8 sm:p-3 sm:pb-10;
+
+  z-index: 0;
+  border-color: var(--mat-sys-outline-variant);
+  background: var(--mat-sys-surface-container-lowest);
+  opacity: 0;
+  transition:
+    transform 600ms var(--portfolio-ease-spring),
+    opacity 400ms ease,
+    border-color 300ms ease;
+}
+
+.hero-postcard__card:focus-visible {
+  outline: 2px solid var(--mat-sys-primary);
+  outline-offset: 4px;
+}
+
+.hero-postcard__card--depth-0 {
+  z-index: 5;
+  opacity: 1;
+  transform: rotate(-2deg);
+}
+
+.hero-postcard__card--depth-1 {
+  z-index: 4;
+  opacity: 1;
+  transform: translate(0.9rem, 0.4rem) rotate(3deg);
+}
+
+.hero-postcard__card--depth-2 {
+  z-index: 3;
+  opacity: 1;
+  transform: translate(-0.7rem, 0.8rem) rotate(-5deg);
+}
+
+// Idle nudge until the first flip.
+.hero-postcard__stack--hint .hero-postcard__card--depth-0 {
+  animation: hero-postcard-nudge 5s var(--portfolio-ease-out) 3s infinite;
+}
+
+// Hover: the top card lifts and straightens, the next one peeks out.
+.hero-postcard__stack:hover .hero-postcard__card--depth-0 {
+  border-color: var(--mat-sys-primary);
+  transform: translateY(-0.5rem) rotate(0deg);
+}
+
+.hero-postcard__stack:hover .hero-postcard__card--depth-1 {
+  transform: translate(1.6rem, 0.2rem) rotate(6deg);
+}
+
+.hero-postcard__card:active {
+  transition-duration: 120ms;
+}
+
+.hero-postcard__stack .hero-postcard__card--tossing {
+  animation: hero-postcard-toss 650ms var(--portfolio-ease-out) both;
+}
+
+.hero-postcard__footer {
+  @apply mt-5 flex items-center justify-between gap-4;
+}
+
+.hero-postcard__caption {
+  @apply text-xl sm:text-2xl;
+
+  color: var(--mat-sys-on-surface);
+  font-family: var(--portfolio-display-font);
+  font-style: italic;
+}
+
+.hero-postcard__controls {
+  @apply flex shrink-0 items-center gap-1;
+
+  font-family: var(--portfolio-mono-font);
+}
+
+.hero-postcard__control {
+  @apply grid size-10 cursor-pointer place-items-center border border-solid bg-transparent text-base;
+
+  border-color: var(--mat-sys-outline-variant);
+  color: var(--mat-sys-on-surface);
+  transition:
+    transform 250ms var(--portfolio-ease-spring),
+    border-color 200ms ease,
+    color 200ms ease;
+}
+
+.hero-postcard__control:hover {
+  border-color: var(--mat-sys-primary);
+  color: var(--mat-sys-primary);
+  transform: translateY(-2px);
+}
+
+.hero-postcard__control:active {
+  transform: translateY(1px) scale(0.94);
+}
+
+.hero-postcard__count {
+  @apply min-w-12 text-center text-xs tabular-nums;
+
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.hero-postcard__hint {
+  @apply mt-2 flex items-center gap-2 text-[0.6875rem] uppercase tracking-[0.2em];
+
+  color: var(--portfolio-accent-line);
+  font-family: var(--portfolio-mono-font);
+}
+
+.hero-postcard__hint::before {
+  content: '←';
+  animation: hero-postcard-point 1.4s ease-in-out infinite;
+}
+
+@media (width >= 40rem) {
+  .hero-postcard__stack {
+    --postcard-photo-max-height: 27rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-postcard__stack--hint .hero-postcard__card--depth-0,
+  .hero-postcard__stack .hero-postcard__card--tossing,
+  .hero-postcard__hint::before {
+    animation: none;
+  }
+}

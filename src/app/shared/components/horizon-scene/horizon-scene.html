@@ -1,0 +1,20 @@
+<div class="horizon-scene__sky">
+  <div class="horizon-scene__frame">
+    <span class="horizon-scene__sun"></span>
+  </div>
+  <span class="horizon-scene__dusk horizon-scene__dusk--sky"></span>
+</div>
+
+<div class="horizon-scene__sea">
+  @for (wave of waves; track wave) {
+    <span class="horizon-scene__wave"></span>
+  }
+  <div class="horizon-scene__frame">
+    <span class="horizon-scene__reflection">
+      @for (streak of streaks; track streak) {
+        <span class="horizon-scene__streak"></span>
+      }
+    </span>
+  </div>
+  <span class="horizon-scene__dusk horizon-scene__dusk--sea"></span>
+</div>

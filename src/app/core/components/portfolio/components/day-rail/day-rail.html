@@ -1,0 +1,20 @@
+<nav class="day-rail__track" aria-label="Moments of the day">
+  @for (moment of moments; track moment.sectionId) {
+    <button
+      type="button"
+      class="day-rail__tick"
+      matTooltipPosition="left"
+      [class.day-rail__tick--past]="$index <= activeIndex()"
+      [routerLink]="moment.route"
+      [matTooltip]="`${moment.time} · ${moment.label}`"
+      [attr.aria-label]="`${moment.label}, ${moment.time}`"
+      [attr.aria-current]="$index === activeIndex() ? 'step' : null"></button>
+  }
+
+  <span class="day-rail__sun" aria-hidden="true">
+    <span class="day-rail__now">
+      <span class="day-rail__time">{{ active().time }}</span>
+      <span class="day-rail__label">{{ active().label }}</span>
+    </span>
+  </span>
+</nav>

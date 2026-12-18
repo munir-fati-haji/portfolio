@@ -1,21 +1,15 @@
-<mat-toolbar class="footer__root">
-  <div class="footer__content">
-    <span class="footer__copyright">
-      {{ copyright }}
-    </span>
+<footer class="footer__root">
+  <p class="footer__copyright">{{ copyright }}</p>
 
-    <div aria-label="Footer links" class="footer__links">
-      @for (link of links; track link.label) {
-        <button
-          mat-icon-button
-          type="button"
-          class="footer__link"
-          [matTooltip]="link.label"
-          [attr.aria-label]="link.label"
-          (click)="openExternalUrl(link.href)">
-          <mat-icon class="footer__icon" aria-hidden="true" [svgIcon]="link.icon" />
-        </button>
-      }
-    </div>
-  </div>
-</mat-toolbar>
+  <nav aria-label="Footer links" class="footer__links">
+    @for (link of links; track link.label) {
+      <a
+        class="footer__link"
+        [href]="link.href"
+        [attr.target]="link.external ? '_blank' : null"
+        [attr.rel]="link.external ? 'noopener noreferrer' : null">
+        {{ link.label }}
+      </a>
+    }
+  </nav>
+</footer>

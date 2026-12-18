@@ -1,22 +1,26 @@
-<section class="case-study__section">
-  <app-section-header class="case-study__header" [eyebrow]="eyebrow" [title]="title" [description]="description" />
+<div class="case-study__inner">
+  <div class="case-study__opening">
+    <app-section-header class="case-study__header" [eyebrow]="eyebrow" [title]="title" [description]="description" />
+  </div>
 
-  <mat-stepper orientation="vertical" class="case-study__stepper">
-    @for (step of steps; track step) {
-      <mat-step>
-        <ng-template matStepLabel>Step {{ $index + 1 }}</ng-template>
-        <p class="case-study__step-text">{{ step }}</p>
-      </mat-step>
+  <ol class="case-study__steps">
+    @for (step of steps; track step.title) {
+      <li class="case-study__step">
+        <span class="case-study__numeral" aria-hidden="true">0{{ $index + 1 }}</span>
+        <div class="case-study__step-text">
+          <p class="case-study__step-meta">Step {{ $index + 1 }} of {{ $count }}</p>
+          <h3 class="case-study__step-title">{{ step.title }}</h3>
+          <p class="case-study__step-body">{{ step.body }}</p>
+        </div>
+      </li>
     }
-  </mat-stepper>
+  </ol>
 
-  <mat-card class="case-study__result-card" appearance="outlined">
-    <mat-card-content>
-      <p class="case-study__result-label">Result</p>
-      <p class="case-study__result-text">
-        The goal is always the same: a maintainable solution that is easier to understand, operate, and improve than the
-        process it replaces.
-      </p>
-    </mat-card-content>
-  </mat-card>
-</section>
+  <figure class="case-study__result">
+    <figcaption class="case-study__result-label">{{ resultLabel }}</figcaption>
+    <blockquote class="case-study__quote">
+      <span class="case-study__quote-lead">{{ resultLead }}</span>
+      {{ resultQuote }}
+    </blockquote>
+  </figure>
+</div>

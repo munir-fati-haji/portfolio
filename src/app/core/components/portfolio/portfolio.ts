@@ -7,10 +7,11 @@ import { ActiveSectionService } from '@core/services/active-section/active-secti
 import { Navbar } from './components/navbar/navbar';
 import { Footer } from './components/footer/footer';
 import { Content } from './components/content/content';
+import { DayRail } from './components/day-rail/day-rail';
 
 @Component({
   selector: 'app-portfolio',
-  imports: [Navbar, Footer, Content],
+  imports: [Navbar, Footer, Content, DayRail],
   templateUrl: './portfolio.html',
   styleUrl: './portfolio.scss',
   host: { class: 'block' },

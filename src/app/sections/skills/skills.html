@@ -1,20 +1,63 @@
-<app-section-header class="skills__header" [eyebrow]="eyebrow" [title]="title" [description]="description" />
+<div class="skills__inner">
+  <div class="skills__opening">
+    <app-section-header class="skills__header" [eyebrow]="eyebrow" [title]="title" [description]="description" />
 
-@for (stat of stats; track stat.label) {
-  <mat-card
-    class="skills__stat-card"
-    appearance="outlined"
-    [class.skills__stat-card--first]="$first"
-    [class.skills__stat-card--second]="$index === 1"
-    [class.skills__stat-card--third]="$index === 2"
-    [class.skills__stat-card--fourth]="$index === 3">
-    <mat-card-content class="skills__stat-content">
-      <p class="skills__stat-value">{{ stat.value }}</p>
-      <p class="skills__stat-label">{{ stat.label }}</p>
-    </mat-card-content>
-  </mat-card>
-}
+    <section class="skills__glance" [attr.aria-label]="glanceCaption">
+      <p class="skills__glance-caption" aria-hidden="true">{{ glanceCaption }}</p>
 
-@for (category of categories; track category.title) {
-  <app-skill-category-card class="skills__category-card" [category]="category" />
-}
+      <dl class="skills__glance-list">
+        @for (stat of stats; track stat.value) {
+          <div class="skills__glance-item">
+            <dt class="skills__glance-value">
+              <span class="skills__glance-index" aria-hidden="true">{{ $index + 1 | number: '2.0-0' }}</span>
+              {{ stat.value }}
+            </dt>
+            <dd class="skills__glance-label">{{ stat.label }}</dd>
+          </div>
+        }
+      </dl>
+    </section>
+  </div>
+
+  <ol class="skills__map" [attr.aria-label]="mapLabel">
+    @for (row of rows; track row.category.title) {
+      <li class="skills__row">
+        <span class="skills__row-index" aria-hidden="true">{{ $index + 1 | number: '2.0-0' }}</span>
+
+        <div class="skills__row-heading">
+          <h3 class="skills__row-title">{{ row.category.title }}</h3>
+          <p class="skills__row-description">{{ row.category.description }}</p>
+        </div>
+
+        <dl class="skills__levels">
+          @for (group of row.groups; track group.level.name) {
+            <div class="skills__level" [class.skills__level--light]="group.level.rank < 3">
+              <dt class="skills__level-name">
+                <span class="skills__tide" aria-hidden="true">
+                  <span class="skills__tide-mark skills__tide-mark--filled"></span>
+                  <span class="skills__tide-mark" [class.skills__tide-mark--filled]="group.level.rank > 1"></span>
+                  <span class="skills__tide-mark" [class.skills__tide-mark--filled]="group.level.rank > 2"></span>
+                  <span class="skills__tide-mark" [class.skills__tide-mark--filled]="group.level.rank > 3"></span>
+                </span>
+                {{ group.level.name }}
+              </dt>
+
+              <dd class="skills__level-skills">
+                <ul class="skills__names">
+                  @for (skill of group.skills; track skill.name) {
+                    <li class="skills__name">
+                      {{ skill.name }}
+                      @if (skill.experience) {
+                        <span class="skills__experience">{{ skill.experience }}</span>
+                      }
+                    </li>
+                  }
+                </ul>
+              </dd>
+            </div>
+          }
+        </dl>
+      </li>
+    }
+  </ol>
+</div>

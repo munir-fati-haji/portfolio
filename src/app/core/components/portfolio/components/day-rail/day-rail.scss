@@ -1,0 +1,64 @@
+@reference '../../../../../../styles.css';
+
+:host {
+  @apply pointer-events-none fixed top-1/2 right-4 z-20 hidden -translate-y-1/2 xl:block 2xl:right-10;
+}
+
+.day-rail__track {
+  @apply pointer-events-auto relative flex h-[min(56vh,28rem)] w-px flex-col items-center justify-between;
+
+  background: var(--mat-sys-outline-variant);
+}
+
+.day-rail__tick {
+  @apply relative -my-2 block size-4 shrink-0 cursor-pointer border-0 p-0;
+
+  background: transparent;
+}
+
+.day-rail__tick::after {
+  @apply absolute top-1/2 left-1/2 block h-px w-2.5;
+
+  content: '';
+  background: var(--mat-sys-outline);
+  transform: translate(-50%, -50%);
+  transition:
+    width 300ms var(--portfolio-ease-out),
+    background-color 300ms ease;
+}
+
+.day-rail__tick:hover::after,
+.day-rail__tick--past::after {
+  @apply w-4;
+
+  background: var(--mat-sys-primary);
+}
+
+// The sun slides down the day.
+.day-rail__sun {
+  @apply pointer-events-none absolute -left-[0.4375rem] block size-3.5 rounded-full;
+
+  top: calc(var(--day-progress, 0) * 100%);
+  background: var(--portfolio-accent-line);
+  transform: translateY(-50%);
+  transition: top 900ms var(--portfolio-ease-spring);
+}
+
+.day-rail__now {
+  @apply absolute top-1/2 right-6 hidden -translate-y-1/2 flex-col items-end leading-none whitespace-nowrap 2xl:flex;
+}
+
+.day-rail__time {
+  @apply text-xl;
+
+  color: var(--mat-sys-on-surface);
+  font-family: var(--portfolio-display-font);
+  font-style: italic;
+  font-variant-numeric: tabular-nums;
+}
+
+.day-rail__label {
+  @apply mt-1 text-[0.625rem] font-semibold uppercase tracking-[0.2em];
+
+  color: var(--mat-sys-on-surface-variant);
+}

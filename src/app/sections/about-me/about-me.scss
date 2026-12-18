@@ -1,15 +1,122 @@
 @reference '../../../styles.css';
 
-.about-me__intro,
-.about-me__skills,
-.about-me__actions {
-  @apply min-w-0 lg:col-start-1;
+// 08:30 · About. A magazine spread: opener, pull quote, numbered list.
+:host {
+  @apply block w-full;
+
+  background: var(--mat-sys-surface);
 }
 
-.about-me__actions {
-  @apply justify-self-start;
+.about-me__inner {
+  @apply mx-auto grid w-full max-w-7xl gap-y-16 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-24 lg:px-12 lg:py-36;
 }
 
-.about-me__highlights {
-  @apply min-w-0 lg:col-start-2 lg:row-start-1 lg:row-span-3;
+.about-me__header {
+  @apply min-w-0 lg:col-span-8;
+}
+
+// The robotics line, set as a pull quote.
+.about-me__quote {
+  @apply min-w-0 self-end border-l-2 border-solid pl-6 text-2xl leading-snug sm:text-3xl lg:col-span-4 lg:pb-2;
+
+  border-color: var(--portfolio-accent-line);
+  color: var(--mat-sys-on-surface);
+  font-family: var(--portfolio-display-font);
+  font-style: italic;
+  text-wrap: pretty;
+}
+
+.about-me__label {
+  @apply mb-6 text-[0.6875rem] uppercase tracking-[0.28em];
+
+  color: var(--mat-sys-on-surface-variant);
+  font-family: var(--portfolio-mono-font);
+}
+
+.about-me__strengths {
+  @apply min-w-0 lg:col-span-7;
+}
+
+.about-me__list {
+  @apply border-t border-solid;
+
+  border-color: var(--mat-sys-on-surface);
+}
+
+.about-me__item {
+  @apply grid grid-cols-[2.75rem_minmax(0,1fr)] items-baseline gap-x-4 border-b border-solid py-6 sm:grid-cols-[4rem_minmax(0,1fr)_minmax(0,1fr)] sm:gap-x-6;
+
+  border-color: var(--mat-sys-outline-variant);
+}
+
+.about-me__index {
+  @apply text-xs;
+
+  color: var(--portfolio-accent-line);
+  font-family: var(--portfolio-mono-font);
+  font-variant-numeric: tabular-nums;
+}
+
+.about-me__item-title {
+  @apply text-2xl leading-tight sm:text-3xl;
+
+  font-family: var(--portfolio-display-font);
+  transition: transform 500ms var(--portfolio-ease-spring);
+}
+
+.about-me__item:hover .about-me__item-title {
+  transform: translateX(0.5rem);
+}
+
+.about-me__item-text {
+  @apply col-start-2 mt-2 text-sm leading-6 sm:col-start-3 sm:mt-0;
+
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.about-me__tools {
+  @apply min-w-0 lg:col-span-5 lg:pt-0;
+}
+
+.about-me__tool-line {
+  @apply flex flex-wrap items-baseline gap-x-3 gap-y-1 text-3xl leading-tight sm:text-4xl;
+
+  font-family: var(--portfolio-display-font);
+}
+
+.about-me__tool:nth-child(4n + 1) {
+  font-style: italic;
+}
+
+.about-me__slash {
+  @apply text-xl;
+
+  color: var(--portfolio-accent-line);
+  font-family: var(--portfolio-mono-font);
+}
+
+.about-me__link {
+  @apply relative mt-10 inline-flex items-center gap-3 pb-1 text-sm font-semibold uppercase no-underline tracking-[0.16em];
+
+  color: var(--mat-sys-primary);
+}
+
+.about-me__link::after {
+  @apply absolute inset-x-0 bottom-0 h-px origin-left;
+
+  content: '';
+  background: currentcolor;
+  transition: transform 400ms var(--portfolio-ease-out);
+}
+
+.about-me__link:hover::after {
+  transform: scaleX(0.4);
+}
+
+.about-me__arrow {
+  transition: transform 400ms var(--portfolio-ease-spring);
+}
+
+.about-me__link:hover .about-me__arrow {
+  transform: translateX(0.4rem);
 }

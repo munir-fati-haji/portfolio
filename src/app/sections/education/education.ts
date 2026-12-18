@@ -1,11 +1,6 @@
-import { Component } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
-import { MatCardModule } from '@angular/material/card';
-import { MatDividerModule } from '@angular/material/divider';
-import { MatIconModule } from '@angular/material/icon';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { SectionHeader } from '@shared/components/section-header/section-header';
-import { CertificateCard } from './components/certificate-card/certificate-card';
-import { EducationCard } from './components/education-card/education-card';
+import { EducationDegree } from './components/education-degree/education-degree';
 import { EDUCATION_CERTIFICATES } from './data/education-certificates';
 import { EDUCATION_DESCRIPTION, EDUCATION_EYEBROW, EDUCATION_TITLE } from './data/education-copy';
 import { EDUCATION_ITEMS } from './data/education-items';
@@ -13,17 +8,10 @@ import { WUT_AMBASSADOR_PROFILE_URL } from './data/education-links';
 
 @Component({
   selector: 'app-education',
-  imports: [
-    CertificateCard,
-    EducationCard,
-    MatButtonModule,
-    MatCardModule,
-    MatDividerModule,
-    MatIconModule,
-    SectionHeader,
-  ],
+  imports: [EducationDegree, SectionHeader],
   templateUrl: './education.html',
   styleUrl: './education.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Education {
   public readonly ambassadorProfileUrl = WUT_AMBASSADOR_PROFILE_URL;
@@ -31,9 +19,24 @@ export class Education {
   public readonly title = EDUCATION_TITLE;
   public readonly description = EDUCATION_DESCRIPTION;
   public readonly educationItems = EDUCATION_ITEMS;
-  public readonly certificates = EDUCATION_CERTIFICATES;
+  public readonly degreeCount = String(EDUCATION_ITEMS.length).padStart(2, '0');
+  public readonly certificateCount = String(EDUCATION_CERTIFICATES.length).padStart(2, '0');
 
-  protected openExternalUrl(url: string): void {
-    window.open(url, '_blank', 'noopener,noreferrer');
-  }
+  /** Certificates as stamps: the language level is the mark, the course name the caption. */
+  public readonly stamps = EDUCATION_CERTIFICATES.map((certificate) => {
+    const [language = '', level = ''] = (certificate.skills[0] ?? '').split(' ');
+
+    return {
+      ...certificate,
+      language,
+      level,
+      course: certificate.title.replace(/^Certificate, /, '').replace(/ - [A-C]\d$/, ''),
+      period: certificate.period.replace(' - ', ' – '),
+    };
+  });
+
+  public readonly stampsHeadline = `${[...new Set(this.stamps.map((stamp) => stamp.language))].join(', ')}, ${this.stamps
+    .map((stamp) => stamp.level)
+    .sort()
+    .join(' to ')}.`;
 }

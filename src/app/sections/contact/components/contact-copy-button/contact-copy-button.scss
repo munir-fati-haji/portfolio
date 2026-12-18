@@ -1,0 +1,87 @@
+@reference '../../../../../styles.css';
+
+:host {
+  @apply inline-flex;
+}
+
+/* Two words share one grid cell, so the width never jumps when the stamp lands. */
+.contact-copy-button__control {
+  @apply relative inline-grid min-h-11 cursor-pointer items-center overflow-hidden border-0 px-0 py-2 text-xs uppercase sm:text-sm tracking-[0.24em];
+
+  background: transparent;
+  color: inherit;
+  font-family: var(--portfolio-mono-font);
+}
+
+.contact-copy-button__control::after {
+  @apply absolute right-0 bottom-2 left-0 h-px;
+
+  content: '';
+  background: currentcolor;
+  opacity: 0.4;
+  transform-origin: left;
+  transition:
+    transform 400ms var(--portfolio-ease-out),
+    opacity 400ms var(--portfolio-ease-out);
+}
+
+.contact-copy-button__control:hover::after,
+.contact-copy-button__control:focus-visible::after {
+  opacity: 1;
+}
+
+.contact-copy-button__word,
+.contact-copy-button__stamp {
+  @apply col-start-1 row-start-1 inline-flex items-center gap-2 whitespace-nowrap;
+
+  transition:
+    transform 420ms var(--portfolio-ease-spring),
+    opacity 300ms var(--portfolio-ease-out);
+}
+
+.contact-copy-button__stamp {
+  color: var(--section-accent, var(--mat-sys-primary));
+  opacity: 0;
+  transform: translateY(110%) rotate(-4deg);
+}
+
+.contact-copy-button__check {
+  @apply size-3.5;
+
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-dasharray: 20;
+  stroke-dashoffset: 20;
+  stroke-linecap: square;
+}
+
+:host(.contact-copy-button--copied) .contact-copy-button__word {
+  opacity: 0;
+  transform: translateY(-110%);
+}
+
+:host(.contact-copy-button--copied) .contact-copy-button__stamp {
+  opacity: 1;
+  transform: none;
+}
+
+:host(.contact-copy-button--copied) .contact-copy-button__check {
+  animation: portfolio-draw 500ms var(--portfolio-ease-out) 180ms forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-copy-button__word,
+  .contact-copy-button__stamp,
+  .contact-copy-button__control::after {
+    transition: none;
+  }
+
+  .contact-copy-button__check {
+    stroke-dashoffset: 0;
+  }
+
+  :host(.contact-copy-button--copied) .contact-copy-button__check {
+    animation: none;
+  }
+}

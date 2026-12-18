@@ -1,25 +1,37 @@
 @reference '../../../../../../../styles.css';
 
-.hero-skills__section {
-  @apply mt-8 block space-y-5;
+:host {
+  @apply flex flex-col gap-3 border-t border-solid pt-6;
+
+  border-color: var(--mat-sys-outline-variant);
+}
+
+:host > div {
+  @apply flex flex-wrap items-center gap-x-3 gap-y-1;
 }
 
 .hero-skills__label {
-  @apply mb-3 text-xs font-medium uppercase tracking-wide;
+  @apply w-20 shrink-0 text-[0.6875rem] font-semibold uppercase tracking-[0.18em];
 
   color: var(--mat-sys-on-surface-variant);
 }
 
 .hero-skills__list {
-  @apply flex flex-wrap items-center gap-2.5;
+  @apply flex flex-wrap items-center gap-1;
 }
 
 .hero-skills__list .mat-mdc-icon-button {
-  @apply flex! size-11! items-center! justify-center!;
+  @apply flex! size-9! items-center! justify-center! p-0!;
+
+  transition: transform 300ms var(--portfolio-ease-spring);
+}
+
+.hero-skills__list .mat-mdc-icon-button:hover {
+  transform: translateY(-0.2rem);
 }
 
 .hero-skills__list mat-icon {
-  @apply block! size-5.5!;
+  @apply block! size-[1.125rem]!;
 
   color: var(--mat-sys-on-surface);
 }

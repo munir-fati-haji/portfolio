@@ -1,14 +1,36 @@
-<app-section-header class="working-on__header" [eyebrow]="eyebrow" [title]="title" [description]="description" />
+<div class="working-on__inner working-on__inner--top">
+  <app-section-header class="working-on__header" [eyebrow]="eyebrow" [title]="title" [description]="description" />
+</div>
 
-@for (area of focusAreas; track area) {
-  <mat-card
-    class="working-on__focus-card"
-    appearance="outlined"
-    [class.working-on__focus-card--first]="$first"
-    [class.working-on__focus-card--second]="$index === 1"
-    [class.working-on__focus-card--third]="$index === 2">
-    <mat-card-content class="working-on__focus-content">
-      <p class="working-on__focus-title">{{ area }}</p>
-    </mat-card-content>
-  </mat-card>
-}
+<div class="working-on__marquee" aria-hidden="true">
+  <div class="working-on__track">
+    @for (copy of marqueeCopies; track copy) {
+      <p class="working-on__line" [class.working-on__line--echo]="copy > 0">
+        @for (phrase of marqueePhrases; track phrase) {
+          <span class="working-on__phrase" [class.working-on__phrase--italic]="$even">{{ phrase }}</span>
+          <svg class="working-on__sun" viewBox="0 0 24 24" focusable="false">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 1v4M12 19v4M1 12h4M19 12h4M4.2 4.2l2.8 2.8M17 17l2.8 2.8M4.2 19.8 7 17M17 7l2.8-2.8" />
+          </svg>
+        }
+      </p>
+    }
+  </div>
+</div>
+
+<div class="working-on__inner working-on__inner--bottom">
+  <p class="working-on__currently">
+    <span class="working-on__currently-dot"></span>
+    {{ currently }}
+  </p>
+
+  <ol class="working-on__list">
+    @for (area of focusAreas; track area.label) {
+      <li class="working-on__item">
+        <span class="working-on__index">{{ $index + 1 < 10 ? '0' : '' }}{{ $index + 1 }}</span>
+        <h3 class="working-on__label">{{ area.label }}</h3>
+        <p class="working-on__detail">{{ area.detail }}</p>
+      </li>
+    }
+  </ol>
+</div>

@@ -1,0 +1,58 @@
+@reference '../../../../../styles.css';
+
+@keyframes hero-live-photo-ring {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.35);
+  }
+}
+
+:host {
+  @apply relative block;
+}
+
+// The photo keeps its own shape; it only shrinks to fit the stack.
+.hero-live-photo__image {
+  @apply block h-auto w-auto max-w-full;
+
+  max-height: var(--postcard-photo-max-height, 24rem);
+}
+
+// The clip lies exactly over the photo and fades in only while it plays.
+.hero-live-photo__video {
+  @apply absolute inset-0 block size-full object-cover;
+
+  opacity: 0;
+  transition: opacity 250ms ease;
+}
+
+:host(.hero-live-photo--playing) .hero-live-photo__video {
+  opacity: 1;
+}
+
+.hero-live-photo__badge {
+  @apply absolute top-2 left-2 flex items-center gap-1.5 px-2 py-1 text-[0.625rem] font-medium uppercase tracking-[0.14em];
+
+  color: var(--mat-sys-on-surface);
+  background: color-mix(in srgb, var(--mat-sys-surface-container-lowest) 82%, transparent);
+  font-family: var(--portfolio-mono-font);
+}
+
+.hero-live-photo__ring {
+  @apply block size-2.5 rounded-full border border-solid;
+
+  border-color: currentcolor;
+}
+
+:host(.hero-live-photo--playing) .hero-live-photo__ring {
+  animation: hero-live-photo-ring 700ms ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host(.hero-live-photo--playing) .hero-live-photo__ring {
+    animation: none;
+  }
+}

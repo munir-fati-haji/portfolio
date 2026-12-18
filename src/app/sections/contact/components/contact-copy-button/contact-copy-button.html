@@ -1,0 +1,13 @@
+<button
+  class="contact-copy-button__control"
+  type="button"
+  [attr.aria-label]="accessibleLabel()"
+  (click)="copyRequested.emit()">
+  <span class="contact-copy-button__word" [attr.aria-hidden]="copied()">{{ text() }}</span>
+  <span class="contact-copy-button__stamp" [attr.aria-hidden]="!copied()">
+    <svg class="contact-copy-button__check" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+      <path d="M2.5 8.5l3.5 3.5 7.5-8" />
+    </svg>
+    Copied
+  </span>
+</button>

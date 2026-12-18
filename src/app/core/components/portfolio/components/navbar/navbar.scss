@@ -1,35 +1,61 @@
 @reference '../../../../../../styles.css';
 
+// A slim masthead: 52px, text links, the active page underlined in sunset.
 .navbar__root {
-  @apply mx-auto mt-3 min-h-14! max-w-7xl rounded-full border border-solid px-3! sm:mt-4 sm:px-5!;
+  @apply relative block h-13 w-full border-b border-solid px-4 sm:px-8;
 
-  width: calc(100% - 1rem);
-}
-
-@media (width >= 40rem) {
-  .navbar__root {
-    width: calc(100% - 2rem);
-  }
+  border-color: var(--mat-sys-outline-variant);
+  background: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
 }
 
 .navbar__layout {
-  @apply mx-auto grid w-full grid-cols-[auto_auto] items-center justify-between gap-4 xl:grid-cols-[auto_1fr_auto];
+  @apply mx-auto flex h-full w-full max-w-7xl items-center justify-between gap-6;
 }
 
 .navbar__brand {
-  @apply min-h-10! rounded-full! px-4! text-xl! font-medium!;
+  @apply text-2xl leading-none no-underline;
 
-  font-family: 'Brush Script MT', 'Segoe Script', cursive;
+  color: var(--mat-sys-on-surface);
+  font-family: var(--portfolio-display-font);
+  font-style: italic;
+}
+
+.navbar__brand-dot {
+  color: var(--portfolio-accent-line);
 }
 
 .navbar__nav {
-  @apply hidden items-center justify-center gap-1 xl:flex;
+  @apply hidden h-full items-stretch gap-5 xl:flex 2xl:gap-7;
 }
 
 .navbar__nav-link {
-  @apply min-h-7! rounded-full! px-2! text-xs! leading-none!;
+  @apply relative flex items-center text-[0.8125rem] font-medium no-underline;
+
+  color: var(--mat-sys-on-surface-variant);
+  transition: color 200ms ease;
+}
+
+.navbar__nav-link::after {
+  @apply absolute inset-x-0 -bottom-px h-0.5;
+
+  content: '';
+  background: var(--portfolio-accent-line);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 350ms var(--portfolio-ease-out);
+}
+
+.navbar__nav-link:hover,
+.navbar__nav-link--active {
+  color: var(--mat-sys-on-surface);
+}
+
+.navbar__nav-link:hover::after,
+.navbar__nav-link--active::after {
+  transform: scaleX(1);
 }
 
 .navbar__theme-toggle {
-  @apply inline-flex! size-10! items-center! justify-center! rounded-full!;
+  @apply -mr-2 inline-flex! size-9! items-center! justify-center! rounded-none! p-0!;
 }

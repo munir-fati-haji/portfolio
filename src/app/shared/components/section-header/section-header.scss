@@ -1,19 +1,53 @@
 @reference '../../../../styles.css';
 
-.section-header__eyebrow {
-  @apply mb-4 text-xs font-medium uppercase tracking-[0.32em];
+// A chapter opener. Sections on coloured bands recolour it through
+// --section-ink, --section-ink-soft and --section-accent.
+:host {
+  @apply block;
+}
 
-  color: var(--mat-sys-primary);
+.section-header__eyebrow {
+  @apply mb-6 flex items-center gap-3 text-[0.6875rem] uppercase tracking-[0.28em] sm:mb-8;
+
+  color: var(--section-accent, var(--mat-sys-primary));
+  font-family: var(--portfolio-mono-font);
+}
+
+.section-header__time {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+}
+
+.section-header__rule {
+  @apply block h-px w-10 origin-left;
+
+  background: var(--portfolio-accent-line);
+  transition: transform 900ms var(--portfolio-ease-out) 300ms;
 }
 
 .section-header__title {
-  @apply max-w-4xl text-3xl font-medium tracking-tight sm:text-4xl lg:text-5xl;
+  @apply max-w-5xl text-[2.75rem] leading-[1] tracking-[-0.015em] sm:text-6xl lg:text-7xl xl:text-[5.25rem];
 
-  color: var(--mat-sys-on-surface);
+  color: var(--section-ink, var(--mat-sys-on-surface));
+  font-family: var(--portfolio-display-font);
+  font-weight: 400;
+  text-wrap: balance;
 }
 
 .section-header__description {
-  @apply mt-5 max-w-2xl text-sm leading-7 sm:text-base;
+  @apply mt-6 max-w-[38rem] text-[1.375rem] leading-[1.35] sm:mt-8 sm:text-[1.625rem] lg:text-[1.75rem];
 
-  color: var(--mat-sys-on-surface-variant);
+  color: var(--section-ink-soft, var(--mat-sys-on-surface-variant));
+  font-family: var(--portfolio-display-font);
+  text-wrap: pretty;
+}
+
+// Key phrases: italic, in the section's accent, underlined in sunset.
+.section-header__description em {
+  color: var(--section-ink, var(--mat-sys-on-surface));
+  font-style: italic;
+  text-decoration: underline;
+  text-decoration-color: var(--portfolio-accent-line);
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.18em;
 }

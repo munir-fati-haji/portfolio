@@ -1,50 +1,29 @@
-import { signal } from '@angular/core';
 import { MockBuilder, MockRender } from 'ng-mocks';
-import { vi } from 'vitest';
 
-import { ThemeService } from '@core/services/theme/theme.service';
 import { FOOTER_COPYRIGHT } from './data/footer-copyright';
 import { FOOTER_LINKS } from './data/footer-links';
 import { Footer } from './footer';
 
 describe('Footer', () => {
-  const themeService = {
-    isDark: signal(true),
-  };
+  beforeEach(() => MockBuilder(Footer));
 
-  beforeEach(() => MockBuilder(Footer).provide({ provide: ThemeService, useValue: themeService }));
-
-  it('renders copyright and footer Material icon buttons from data', () => {
+  it('renders the copyright line', () => {
     const fixture = MockRender(Footer);
-    const nativeElement = fixture.nativeElement as HTMLElement;
-    const text = nativeElement.textContent;
 
-    expect(text).toContain(FOOTER_COPYRIGHT);
-
-    FOOTER_LINKS.forEach((link) => {
-      const button = nativeElement.querySelector<HTMLButtonElement>(`button[aria-label="${link.label}"]`);
-
-      if (button === null) {
-        throw new Error(`Footer button "${link.label}" was not found.`);
-      }
-    });
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain(FOOTER_COPYRIGHT);
   });
 
-  it('opens footer links from Material icon button actions', () => {
-    const openSpy = vi.spyOn(window, 'open').mockImplementation(() => null);
+  it('renders a text link for every footer link, opening external ones in a new tab', () => {
     const fixture = MockRender(Footer);
-    const nativeElement = fixture.nativeElement as HTMLElement;
+    const anchors = Array.from(
+      (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLAnchorElement>('.footer__link'),
+    );
 
-    FOOTER_LINKS.forEach((link) => {
-      const button = nativeElement.querySelector<HTMLButtonElement>(`button[aria-label="${link.label}"]`);
+    expect(anchors.map((anchor) => anchor.textContent.trim())).toEqual(FOOTER_LINKS.map((link) => link.label));
 
-      if (button === null) {
-        throw new Error(`Footer button "${link.label}" was not found.`);
-      }
-
-      button.click();
-
-      expect(openSpy).toHaveBeenCalledWith(link.href, '_blank', 'noopener,noreferrer');
+    FOOTER_LINKS.forEach((link, index) => {
+      expect(anchors[index].getAttribute('href')).toBe(link.href);
+      expect(anchors[index].getAttribute('target')).toBe(link.external ? '_blank' : null);
     });
   });
 });

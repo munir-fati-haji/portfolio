@@ -1,0 +1,35 @@
+<article class="project-entry">
+  <p class="project-entry__number" aria-hidden="true">
+    <span class="project-entry__digits">{{ position() | number: '2.0-0' }}</span>
+    <span class="project-entry__arrow">→</span>
+  </p>
+
+  <p class="project-entry__type">{{ project().type }}</p>
+
+  <h3 class="project-entry__title">
+    <button class="project-entry__open" type="button" aria-haspopup="dialog" (click)="openDetails()">
+      <span class="project-entry__title-text">{{ project().title }}</span>
+    </button>
+    <span class="project-entry__rule" aria-hidden="true"></span>
+  </h3>
+
+  <div class="project-entry__notes">
+    <p class="project-entry__description">{{ project().description }}</p>
+
+    <ul class="project-entry__stack" [attr.aria-label]="stackLabel">
+      @for (item of project().stack; track item) {
+        <li class="project-entry__stack-item">{{ item }}</li>
+      }
+    </ul>
+
+    <button
+      class="project-entry__cue"
+      type="button"
+      aria-haspopup="dialog"
+      [attr.aria-label]="cueLabel()"
+      (click)="openDetails()">
+      {{ openCue }}
+      <span class="project-entry__cue-arrow" aria-hidden="true">→</span>
+    </button>
+  </div>
+</article>

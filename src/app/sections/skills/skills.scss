@@ -1,53 +1,281 @@
 @reference '../../../styles.css';
 
+/* Noon: the sky is full. A solid blue band read like a printed table of
+   contents, each category a ruled line with its skills set beside it. */
 :host {
-  @apply mx-auto grid w-full max-w-7xl grid-cols-2 gap-4 overflow-x-hidden px-4 py-8 sm:px-6 sm:py-10 lg:grid-cols-4 lg:gap-5 lg:px-10 lg:py-12 xl:px-12;
-}
+  --section-ink: var(--mat-sys-on-primary-container);
+  --section-ink-soft: color-mix(in srgb, var(--mat-sys-on-primary-container) 90%, var(--mat-sys-primary-container));
+  --section-accent: var(--mat-sys-on-primary-container);
+  --skills-rule: color-mix(in srgb, var(--mat-sys-on-primary-container) 24%, var(--mat-sys-primary-container));
 
-:host > * {
-  min-width: 0;
-}
-
-.skills__header {
-  @apply col-span-2 max-w-xl lg:col-span-2 lg:col-start-1 lg:row-span-2 lg:row-start-1;
-}
-
-.skills__stat-card {
   @apply block w-full;
+
+  background: var(--mat-sys-primary-container);
+  color: var(--section-ink);
 }
 
-.skills__stat-card--first {
-  @apply lg:col-start-3 lg:row-start-1;
+.skills__inner {
+  @apply mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-36;
 }
 
-.skills__stat-card--second {
-  @apply lg:col-start-4 lg:row-start-1;
+/* Opening: chapter header, then a quiet strip of the four headline tools. */
+.skills__glance {
+  @apply mt-14 sm:mt-20;
 }
 
-.skills__stat-card--third {
-  @apply lg:col-start-3 lg:row-start-2;
+.skills__glance-caption {
+  @apply pb-3 text-[0.6875rem] uppercase tracking-[0.28em];
+
+  color: var(--section-ink-soft);
+  font-family: var(--portfolio-mono-font);
 }
 
-.skills__stat-card--fourth {
-  @apply lg:col-start-4 lg:row-start-2;
+.skills__glance-list {
+  @apply grid grid-cols-2 lg:grid-cols-4;
+
+  border-top: 1px solid var(--portfolio-accent-line);
 }
 
-.skills__stat-content {
-  @apply p-4! lg:p-5!;
+.skills__glance-item {
+  @apply min-w-0 py-5 pr-4 sm:py-7 sm:pr-6;
+
+  border-bottom: 1px solid var(--skills-rule);
 }
 
-.skills__stat-value {
-  @apply text-2xl font-medium leading-7 lg:text-3xl lg:leading-9;
+.skills__glance-item:nth-child(even) {
+  @apply pl-4 sm:pl-6;
 
-  color: var(--mat-sys-primary);
+  border-left: 1px solid var(--skills-rule);
 }
 
-.skills__stat-label {
-  @apply mt-1 text-sm leading-5 lg:text-base lg:leading-6;
+@media (width >= 64rem) {
+  .skills__glance-item:nth-child(n + 2) {
+    @apply pl-6;
 
-  color: var(--mat-sys-on-surface-variant);
+    border-left: 1px solid var(--skills-rule);
+  }
 }
 
-.skills__category-card {
-  @apply col-span-2 block h-full w-full lg:col-span-2;
+.skills__glance-value {
+  @apply flex items-baseline gap-3 leading-none;
+
+  font-family: var(--portfolio-display-font);
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 3rem);
+  font-style: italic;
+  overflow-wrap: anywhere;
+}
+
+.skills__glance-index {
+  @apply shrink-0 text-[0.6875rem] tracking-[0.12em];
+
+  color: var(--portfolio-accent-line);
+  font-family: var(--portfolio-mono-font);
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+}
+
+.skills__glance-label {
+  @apply mt-3 text-[0.6875rem] uppercase leading-5 tracking-[0.14em] sm:text-xs;
+
+  color: var(--section-ink-soft);
+  font-family: var(--portfolio-mono-font);
+}
+
+/* The map: one ruled line per category. */
+.skills__map {
+  @apply mt-16 sm:mt-24;
+
+  border-bottom: 1px solid var(--skills-rule);
+}
+
+.skills__row {
+  @apply relative grid grid-cols-[2.25rem_minmax(0,1fr)] gap-x-3 gap-y-8 py-10 sm:grid-cols-[3.5rem_minmax(0,1fr)] sm:gap-x-6 sm:py-14 lg:grid-cols-[4rem_minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-10;
+}
+
+.skills__row::before,
+.skills__row::after {
+  @apply absolute left-0 right-0 top-0;
+
+  content: '';
+  height: 1px;
+  transform-origin: left center;
+}
+
+.skills__row::before {
+  animation: skills-rule-draw 1100ms var(--portfolio-ease-out) both;
+  animation-play-state: var(--skills-rule-play, paused);
+  background: var(--skills-rule);
+}
+
+.skills__row::after {
+  background: var(--portfolio-accent-line);
+  height: 2px;
+  transform: scaleX(0);
+  transition: transform var(--portfolio-duration) var(--portfolio-ease-out);
+}
+
+.skills__row-index {
+  @apply pt-3 text-xs tracking-[0.12em] sm:pt-5 sm:text-sm;
+
+  color: var(--section-ink-soft);
+  font-family: var(--portfolio-mono-font);
+  font-variant-numeric: tabular-nums;
+  transition: color 300ms var(--portfolio-ease-out);
+}
+
+.skills__row-heading {
+  @apply min-w-0;
+}
+
+.skills__row-title {
+  font-family: var(--portfolio-display-font);
+  font-size: clamp(2.5rem, 1.5rem + 4vw, 4.75rem);
+  font-weight: 400;
+  hyphens: manual;
+  letter-spacing: -0.01em;
+  line-height: 0.95;
+  overflow-wrap: break-word;
+  transition: transform var(--portfolio-duration) var(--portfolio-ease-out);
+}
+
+.skills__row-description {
+  @apply mt-5 max-w-sm text-sm leading-6;
+
+  color: var(--section-ink-soft);
+}
+
+.skills__levels {
+  @apply col-span-2 min-w-0 sm:col-span-1 sm:col-start-2 lg:col-start-3 lg:pt-3;
+}
+
+.skills__level {
+  @apply grid gap-2 py-4 sm:grid-cols-[8.5rem_minmax(0,1fr)] sm:gap-6;
+}
+
+.skills__level + .skills__level {
+  border-top: 1px dashed var(--skills-rule);
+}
+
+.skills__level-name {
+  @apply flex items-center gap-3 text-[0.6875rem] uppercase tracking-[0.2em];
+
+  color: var(--section-ink-soft);
+  font-family: var(--portfolio-mono-font);
+}
+
+.skills__tide {
+  @apply inline-flex h-4 items-end gap-0.5;
+}
+
+.skills__tide-mark {
+  @apply block w-[3px];
+
+  background: var(--skills-rule);
+}
+
+.skills__tide-mark:nth-child(1) {
+  @apply h-1.5;
+}
+
+.skills__tide-mark:nth-child(2) {
+  @apply h-2.5;
+}
+
+.skills__tide-mark:nth-child(3) {
+  @apply h-3;
+}
+
+.skills__tide-mark:nth-child(4) {
+  @apply h-4;
+}
+
+.skills__tide-mark--filled {
+  background: var(--section-ink);
+}
+
+.skills__names {
+  @apply flex flex-wrap gap-x-3 gap-y-2 text-[0.8125rem] uppercase leading-6 tracking-[0.06em] sm:text-sm;
+
+  font-family: var(--portfolio-mono-font);
+}
+
+.skills__name {
+  @apply min-w-0;
+
+  overflow-wrap: anywhere;
+}
+
+.skills__name:not(:last-child)::after {
+  @apply pl-3;
+
+  color: var(--portfolio-accent-line);
+  content: '/' / '';
+}
+
+.skills__level--light .skills__names {
+  color: var(--section-ink-soft);
+}
+
+.skills__experience {
+  @apply pl-1 text-base normal-case tracking-normal;
+
+  color: var(--section-ink-soft);
+  font-family: var(--portfolio-display-font);
+  font-style: italic;
+}
+
+@keyframes skills-rule-draw {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+:host(.reveal--visible) .skills__map {
+  --skills-rule-play: running;
+}
+
+.skills__row:nth-child(2)::before {
+  animation-delay: 120ms;
+}
+
+.skills__row:nth-child(3)::before {
+  animation-delay: 240ms;
+}
+
+.skills__row:nth-child(4)::before {
+  animation-delay: 360ms;
+}
+
+.skills__row:nth-child(5)::before {
+  animation-delay: 480ms;
+}
+
+@media (hover: hover) {
+  .skills__row:hover::after {
+    transform: scaleX(1);
+  }
+
+  .skills__row:hover .skills__row-title {
+    transform: translateX(0.75rem);
+  }
+
+  .skills__row:hover .skills__row-index {
+    color: var(--portfolio-accent-line);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills__row::after,
+  .skills__row-title,
+  .skills__row-index {
+    transition: none;
+  }
+
+  .skills__row::before {
+    animation: none;
+  }
 }

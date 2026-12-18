@@ -1,18 +1,35 @@
-<app-section-header class="experience__header" [eyebrow]="eyebrow" [title]="title" [description]="description" />
+<div class="experience__inner">
+  <div class="experience__opening">
+    <app-section-header class="experience__header" [eyebrow]="eyebrow" [title]="title" [description]="description" />
 
-<div class="experience__metrics" aria-label="Career metrics">
-  @for (metric of metrics; track metric.label) {
-    <mat-card appearance="outlined">
-      <mat-card-content class="experience__metric-content">
-        <p class="experience__metric-value">{{ metric.value }}</p>
-        <p class="experience__metric-label">{{ metric.label }}</p>
-      </mat-card-content>
-    </mat-card>
-  }
-</div>
+    <p class="experience__legend">
+      <span class="experience__legend-title">The logbook</span>
+      <span>{{ entryCount }} entries</span>
+      <span>{{ firstEntryStart }} – Now</span>
+    </p>
+  </div>
 
-<div class="experience__grid">
-  @for (item of experiences; track item.role) {
-    <app-experience-card class="experience__card" [experience]="item" />
-  }
+  <dl class="experience__tide" aria-label="Career in numbers">
+    @for (metric of metrics; track metric.label) {
+      <div class="experience__tide-mark">
+        <dt class="experience__tide-label">{{ metric.label }}</dt>
+        <dd class="experience__tide-value">{{ metric.value }}</dd>
+      </div>
+    }
+  </dl>
+
+  <div class="experience__columns" aria-hidden="true">
+    <span>No.</span>
+    <span>Period</span>
+    <span>Role</span>
+    <span class="experience__columns-end">Focus</span>
+  </div>
+
+  <ol class="experience__log">
+    @for (item of experiences; track item.role) {
+      <li class="experience__log-item">
+        <app-experience-entry [experience]="item" [index]="$index" />
+      </li>
+    }
+  </ol>
 </div>

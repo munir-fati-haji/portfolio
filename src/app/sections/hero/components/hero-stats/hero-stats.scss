@@ -1,21 +1,31 @@
 @reference '../../../../../styles.css';
 
 :host {
-  @apply grid grid-cols-2 gap-3 sm:grid-cols-3 lg:gap-4;
+  @apply grid grid-cols-3 border-y border-solid;
+
+  border-color: var(--mat-sys-outline-variant);
+  animation: portfolio-rise 900ms var(--portfolio-ease-out) 600ms both;
 }
 
-.hero-stats__stat-card {
-  @apply text-center;
+.hero-stats__stat {
+  @apply px-3 py-4 sm:px-5 sm:py-5;
+}
+
+.hero-stats__stat + .hero-stats__stat {
+  @apply border-l border-solid;
+
+  border-color: var(--mat-sys-outline-variant);
 }
 
 .hero-stats__value {
-  @apply text-3xl font-medium;
+  @apply text-4xl leading-none sm:text-5xl;
 
   color: var(--mat-sys-primary);
+  font-family: var(--portfolio-display-font);
 }
 
 .hero-stats__label {
-  @apply mt-2 text-xs;
+  @apply mt-2 text-xs leading-4 sm:text-sm sm:leading-5;
 
   color: var(--mat-sys-on-surface-variant);
 }

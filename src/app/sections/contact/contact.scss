@@ -1,29 +1,258 @@
 @reference '../../../styles.css';
 
+/* -------------------------------------------------------------------------
+   Night. The last chapter of the day is always dark, whatever the site
+   theme: the section switches its own colour scheme, so every Material
+   role inside it resolves to its night value.
+   ------------------------------------------------------------------------- */
+
 :host {
-  @apply mx-auto grid w-full max-w-7xl grid-cols-1 gap-5 overflow-x-hidden px-4 py-12 sm:px-6 sm:py-14 lg:grid-cols-[minmax(0,0.78fr)_minmax(24rem,1fr)] lg:gap-6 lg:px-10 lg:py-16 xl:px-12;
+  @apply block w-full overflow-x-hidden;
+
+  --section-ink: var(--mat-sys-on-surface);
+  --section-ink-soft: var(--mat-sys-on-surface-variant);
+  --section-accent: var(--mat-sys-primary);
+
+  background: color-mix(in srgb, var(--mat-sys-primary-container) 38%, var(--mat-sys-surface-container-lowest));
+  color: var(--mat-sys-on-surface);
 }
 
-:host > * {
+.contact__inner {
+  @apply mx-auto grid max-w-7xl gap-16 px-5 pt-20 pb-6 sm:gap-20 sm:px-8 sm:pt-28 lg:gap-24 lg:px-12 lg:pt-36;
+}
+
+.contact__inner > * {
   min-width: 0;
 }
 
-.contact__header {
-  @apply lg:col-start-1 lg:row-span-2 lg:row-start-1;
+.contact__kicker {
+  @apply m-0 mb-6 flex w-full items-center gap-4 border-t border-solid pt-4 text-xs uppercase tracking-[0.28em] sm:mb-8;
+
+  border-color: var(--mat-sys-outline-variant);
+  color: var(--mat-sys-on-surface-variant);
+  font-family: var(--portfolio-mono-font);
 }
 
-.contact__link-card {
-  @apply block w-full;
+.contact__index {
+  color: var(--portfolio-accent-line);
+  font-variant-numeric: tabular-nums;
 }
 
-.contact__link-card--first {
-  @apply lg:col-start-2 lg:row-start-1;
+/* -------------------------------------------------------------------------
+   The sign-off: the address is the headline.
+   ------------------------------------------------------------------------- */
+
+.contact__sign-off {
+  @apply grid justify-items-start gap-y-5;
 }
 
-.contact__link-card--second {
-  @apply lg:col-start-2 lg:row-start-2;
+.contact__email {
+  @apply relative block w-fit max-w-full pb-3 no-underline sm:pb-4;
+
+  color: var(--mat-sys-on-surface);
+  font-family: var(--portfolio-display-font);
+  font-size: clamp(2.5rem, 12.4vw, 10rem);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
 }
 
-.contact__link-card--third {
-  @apply lg:col-start-2 lg:row-start-3;
+.contact__email-rule {
+  @apply absolute bottom-0 left-0 block h-0.5 w-full sm:h-1;
+
+  background: var(--portfolio-accent-line);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1400ms var(--portfolio-ease-out) 700ms;
+}
+
+:host(.reveal--visible) .contact__email-rule {
+  transform: scaleX(1);
+}
+
+.contact__email-local,
+.contact__email-domain {
+  @apply block;
+
+  transition: transform 600ms var(--portfolio-ease-out);
+}
+
+.contact__email-domain {
+  @apply pl-[0.6em];
+
+  color: var(--section-accent);
+  font-style: italic;
+}
+
+.contact__email:hover .contact__email-domain,
+.contact__email:focus-visible .contact__email-domain {
+  transform: translateX(0.25em);
+}
+
+.contact__email-copy {
+  color: var(--mat-sys-on-surface);
+}
+
+/* -------------------------------------------------------------------------
+   Elsewhere: a logbook of ruled rows.
+   ------------------------------------------------------------------------- */
+
+.contact__profiles {
+  @apply m-0 list-none p-0;
+}
+
+.contact__profile {
+  @apply grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-solid sm:gap-8;
+
+  border-color: var(--mat-sys-outline-variant);
+}
+
+.contact__profile-link {
+  @apply grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 gap-y-1 py-5 no-underline sm:py-7 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)_auto] lg:gap-x-8;
+
+  color: var(--mat-sys-on-surface);
+}
+
+.contact__profile-label {
+  @apply text-4xl sm:text-5xl lg:text-7xl;
+
+  font-family: var(--portfolio-display-font);
+  line-height: 1;
+  transition: transform 500ms var(--portfolio-ease-out);
+}
+
+.contact__profile-value {
+  @apply col-span-2 col-start-1 row-start-2 text-xs sm:text-sm sm:tracking-[0.08em] lg:col-span-1 lg:col-start-2 lg:row-start-1;
+
+  color: var(--mat-sys-on-surface-variant);
+  font-family: var(--portfolio-mono-font);
+  overflow-wrap: anywhere;
+  transition: color 300ms var(--portfolio-ease-out);
+}
+
+.contact__profile-arrow {
+  @apply col-start-2 row-start-1 text-3xl sm:text-4xl lg:col-start-3 lg:text-5xl;
+
+  color: var(--section-accent);
+  font-family: var(--portfolio-display-font);
+  line-height: 1;
+  transition: transform 500ms var(--portfolio-ease-spring);
+}
+
+.contact__profile-link:hover .contact__profile-label,
+.contact__profile-link:focus-visible .contact__profile-label {
+  transform: translateX(0.75rem);
+}
+
+.contact__profile-link:hover .contact__profile-value,
+.contact__profile-link:focus-visible .contact__profile-value {
+  color: var(--mat-sys-on-surface);
+}
+
+.contact__profile-link:hover .contact__profile-arrow,
+.contact__profile-link:focus-visible .contact__profile-arrow {
+  transform: translate(0.3rem, -0.3rem);
+}
+
+.contact__profile-copy {
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.contact__announcer {
+  @apply sr-only;
+}
+
+/* -------------------------------------------------------------------------
+   Finale: the sun that rose in the hero sets into the sea, and the stars
+   come out.
+   ------------------------------------------------------------------------- */
+
+.contact__finale {
+  @apply relative;
+
+  --horizon-sea-height: 7rem;
+  --horizon-sun-size: 4.5rem;
+  --horizon-sun-x: 50%;
+}
+
+.contact__sky {
+  @apply relative h-60 overflow-hidden sm:h-80 lg:h-[28rem];
+}
+
+.contact__star {
+  @apply absolute block size-0.5 sm:size-[3px];
+
+  background: light-dark(var(--mat-sys-surface), var(--mat-sys-on-surface));
+  opacity: 0;
+  transition: opacity 3s var(--portfolio-ease-out) 6s;
+}
+
+:host(.reveal--visible) .contact__star {
+  opacity: 0.7;
+}
+
+:host(.reveal--visible) .contact__star--two,
+:host(.reveal--visible) .contact__star--four {
+  opacity: 0.4;
+}
+
+.contact__star--one {
+  @apply top-[58%] left-[12%];
+}
+
+.contact__star--two {
+  @apply top-[38%] left-[27%];
+}
+
+.contact__star--three {
+  @apply top-[62%] left-[71%];
+}
+
+.contact__star--four {
+  @apply top-[44%] left-[84%];
+}
+
+.contact__star--five {
+  @apply top-[30%] left-[58%];
+}
+
+.contact__sea {
+  @apply relative;
+
+  height: var(--horizon-sea-height);
+}
+
+.contact__goodnight {
+  @apply absolute inset-x-0 top-8 m-0 px-5 text-center text-balance sm:top-12 lg:top-16;
+
+  color: var(--mat-sys-on-surface);
+  font-family: var(--portfolio-display-font);
+  font-size: clamp(2rem, 5.6vw, 5rem);
+  font-style: italic;
+  line-height: 1.05;
+}
+
+@media (width >= 40rem) {
+  .contact__finale {
+    --horizon-sea-height: 9rem;
+    --horizon-sun-size: 6rem;
+  }
+}
+
+@media (width >= 64rem) {
+  .contact__finale {
+    --horizon-sun-size: 7.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact__email-rule,
+  .contact__email-local,
+  .contact__email-domain,
+  .contact__profile-label,
+  .contact__profile-arrow,
+  .contact__star {
+    transition: none;
+  }
 }

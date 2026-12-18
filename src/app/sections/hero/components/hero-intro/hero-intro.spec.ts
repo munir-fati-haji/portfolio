@@ -1,11 +1,12 @@
 import { MockBuilder, MockRender, ngMocks } from 'ng-mocks';
+import { EmphasisPipe } from '@shared/pipes/emphasis/emphasis.pipe';
 
 import { HeroSkills } from './components/hero-skills/hero-skills';
 import { SKILL_GROUPS } from './data/hero-skills-group';
 import { HeroIntro } from './hero-intro';
 
 describe('HeroIntro', () => {
-  beforeEach(() => MockBuilder(HeroIntro).mock(HeroSkills));
+  beforeEach(() => MockBuilder(HeroIntro).mock(HeroSkills).keep(EmphasisPipe));
 
   it('renders supplied profile text', () => {
     const fixture = MockRender(HeroIntro, {

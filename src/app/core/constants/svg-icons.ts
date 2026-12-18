@@ -6,6 +6,7 @@ export const SVG_ICON_NAMES = [
   'css',
   'cursive-m',
   'eslint',
+  'nx',
   'git',
   'github',
   'github-copilot',
