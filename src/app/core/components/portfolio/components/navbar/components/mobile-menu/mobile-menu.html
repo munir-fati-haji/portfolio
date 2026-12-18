@@ -1,0 +1,20 @@
+<nav id="mobile-menu" class="mobile-menu__panel" aria-label="Site menu" [attr.inert]="open() ? null : ''">
+  <p class="mobile-menu__eyebrow">Today, by the sea</p>
+
+  <ol class="mobile-menu__list">
+    @for (link of links(); track link.route) {
+      <li class="mobile-menu__item">
+        <a
+          class="mobile-menu__link"
+          [class.mobile-menu__link--active]="isActive(link.route)"
+          [attr.aria-current]="isActive(link.route) ? 'page' : null"
+          [routerLink]="link.route"
+          (click)="close()">
+          <span class="mobile-menu__time">{{ timeOf(link.route) }}</span>
+          <span class="mobile-menu__label">{{ link.label }}</span>
+          <span class="mobile-menu__arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+    }
+  </ol>
+</nav>
