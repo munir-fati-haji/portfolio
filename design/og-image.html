@@ -1,0 +1,204 @@
+<!doctype html>
+<!--
+  Source of public/munir-fati-haji-og.png (1200×630): the site's sunset.
+  Render it with any headless Chromium, for example:
+    chrome-headless-shell --screenshot=og.png --window-size=1200,630 \
+      --hide-scrollbars --virtual-time-budget=4000 design/og-image.html
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=block"
+      rel="stylesheet" />
+    <style>
+      html,
+      body {
+        width: 1200px;
+        height: 630px;
+        margin: 0;
+        overflow: hidden;
+        background: #0f1830;
+      }
+
+      .scene {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        --sun-x: 940px;
+        --horizon: 450px;
+      }
+
+      /* Twilight sky, warmest low down under the sun. */
+      .sky {
+        position: absolute;
+        inset: 0 0 calc(630px - var(--horizon)) 0;
+        background: radial-gradient(
+          ellipse 1500px 620px at var(--sun-x) 100%,
+          #ffb15e 0%,
+          #f08a4e 8%,
+          #b4626a 20%,
+          #5b4a78 36%,
+          #26386a 58%,
+          #131d3c 100%
+        );
+      }
+
+      .bloom {
+        position: absolute;
+        left: calc(var(--sun-x) - 420px);
+        top: calc(var(--horizon) - 120px);
+        width: 840px;
+        height: 240px;
+        background: radial-gradient(closest-side, rgb(255 170 90 / 0.55), rgb(255 150 80 / 0.18) 55%, transparent);
+      }
+
+      /* The sun, half under the sea. */
+      .sun {
+        position: absolute;
+        left: calc(var(--sun-x) - 78px);
+        top: calc(var(--horizon) - 78px);
+        width: 156px;
+        height: 156px;
+        border-radius: 50%;
+        background: radial-gradient(circle closest-side, #fff4d4 0%, #ffe1a0 45%, #ffae55 85%, #ff9a3d 100%);
+        transform: scaleY(0.94);
+      }
+
+      .sea {
+        position: absolute;
+        inset: var(--horizon) 0 0 0;
+        background:
+          radial-gradient(ellipse 380px 150px at var(--sun-x) 0%, rgb(245 154 82 / 0.55), transparent),
+          radial-gradient(ellipse 1500px 400px at 50% 0%, #3c4a72 0%, #0f1830 100%);
+      }
+
+      .sea::before {
+        content: '';
+        position: absolute;
+        inset: 0 0 auto;
+        height: 1px;
+        background: rgb(255 190 120 / 0.7);
+      }
+
+      .wave {
+        position: absolute;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: rgb(200 215 240 / 0.05);
+      }
+
+      .streak {
+        position: absolute;
+        border-radius: 50%;
+        background: radial-gradient(closest-side, #ffe2b0, rgb(255 170 90 / 0.6) 55%, transparent);
+      }
+
+      .star {
+        position: absolute;
+        width: 3px;
+        height: 3px;
+        background: #fff4e2;
+        opacity: 0.6;
+      }
+
+      .copy {
+        position: absolute;
+        left: 84px;
+        top: 112px;
+        color: #fff4e2;
+      }
+
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin: 0 0 22px;
+        color: #f6c48a;
+        font: 500 19px/1 'JetBrains Mono', monospace;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        content: '';
+        width: 48px;
+        height: 2px;
+        background: #f6a451;
+      }
+
+      h1 {
+        margin: 0;
+        font: italic 400 118px/0.95 'Instrument Serif', serif;
+        letter-spacing: -0.01em;
+      }
+
+      .dot {
+        color: #ffa24a;
+      }
+
+      .role {
+        margin: 22px 0 0;
+        color: #d3dcf0;
+        font: 400 44px/1.1 'Instrument Serif', serif;
+      }
+
+      .role em {
+        color: #fff4e2;
+      }
+
+      .site {
+        position: absolute;
+        left: 84px;
+        bottom: 58px;
+        color: rgb(255 244 226 / 0.75);
+        font: 500 20px/1 'JetBrains Mono', monospace;
+        letter-spacing: 0.12em;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="scene">
+      <div class="sky"></div>
+      <div class="bloom"></div>
+      <div class="sun"></div>
+      <span class="star" style="left: 690px; top: 70px"></span>
+      <span class="star" style="left: 1080px; top: 120px; opacity: 0.4"></span>
+      <span class="star" style="left: 820px; top: 210px; opacity: 0.35"></span>
+      <span class="star" style="left: 1150px; top: 40px"></span>
+      <div class="sea" id="sea"></div>
+
+      <div class="copy">
+        <p class="eyebrow">Wrocław, Poland</p>
+        <h1>Munir Fati Haji<span class="dot">.</span></h1>
+        <p class="role">Angular frontend developer, building <em>calm</em> interfaces.</p>
+      </div>
+      <p class="site">munirfatihaji.com</p>
+    </div>
+    <script>
+      // Swell lines and the sun's broken path on the water.
+      const sea = document.getElementById('sea');
+      [6, 14, 26, 42, 62, 86].forEach((top) => {
+        const wave = document.createElement('span');
+        wave.className = 'wave';
+        wave.style.top = `${top}%`;
+        sea.append(wave);
+      });
+      const jitter = [-6, 8, -3, 5, -9, 3, 9, -4, 2, -7, 6, -2, 7];
+      jitter.forEach((x, index) => {
+        const depth = index / (jitter.length - 1);
+        const width = 60 + 300 * depth;
+        const streak = document.createElement('span');
+        streak.className = 'streak';
+        streak.style.top = `${4 + 150 * Math.pow(depth, 1.4)}px`;
+        streak.style.left = `${940 - width / 2 + x * 3}px`;
+        streak.style.width = `${width}px`;
+        streak.style.height = `${3 + 6 * depth}px`;
+        streak.style.opacity = `${0.95 - depth * 0.45}`;
+        sea.append(streak);
+      });
+    </script>
+  </body>
+</html>

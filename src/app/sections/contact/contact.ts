@@ -1,3 +1,4 @@
+import { ArrowIcon } from '@shared/components/arrow-icon/arrow-icon';
 import { HorizonScene } from '@shared/components/horizon-scene/horizon-scene';
 import { DOCUMENT } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
@@ -21,7 +22,7 @@ const COPIED_FEEDBACK_MS = 2200;
 
 @Component({
   selector: 'app-contact',
-  imports: [ContactCopyButton, SectionHeader, HorizonScene],
+  imports: [ContactCopyButton, SectionHeader, HorizonScene, ArrowIcon],
   templateUrl: './contact.html',
   styleUrl: './contact.scss',
 })

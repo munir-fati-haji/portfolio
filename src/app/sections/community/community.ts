@@ -1,3 +1,4 @@
+import { ArrowIcon } from '@shared/components/arrow-icon/arrow-icon';
 import { Component } from '@angular/core';
 import { SectionHeader } from '@shared/components/section-header/section-header';
 import {
@@ -18,7 +19,7 @@ import { COMMUNITY_STATS } from './data/community-stats';
 /** 19:00 · After hours: the ECAP volunteer project. */
 @Component({
   selector: 'app-community',
-  imports: [SectionHeader],
+  imports: [SectionHeader, ArrowIcon],
   templateUrl: './community.html',
   styleUrl: './community.scss',
 })

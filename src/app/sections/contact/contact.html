@@ -38,7 +38,7 @@
             [attr.aria-label]="`${profile.label}, ${profile.value} (opens in a new tab)`">
             <span class="contact__profile-label">{{ profile.label }}</span>
             <span class="contact__profile-value">{{ profile.value }}</span>
-            <span class="contact__profile-arrow" aria-hidden="true">↗</span>
+            <app-arrow-icon class="contact__profile-arrow" direction="up-right" />
           </a>
 
           <app-contact-copy-button
