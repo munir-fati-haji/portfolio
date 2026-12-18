@@ -1,0 +1,14 @@
+@reference '../../../../styles.css';
+
+:host {
+  @apply inline-flex size-[1em] shrink-0 items-center justify-center align-[-0.1em];
+}
+
+.arrow-icon__svg {
+  @apply block size-full overflow-visible;
+
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.75;
+  stroke-linecap: square;
+}

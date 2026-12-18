@@ -1,3 +1,4 @@
+import { ArrowIcon } from '@shared/components/arrow-icon/arrow-icon';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { SectionHeader } from '@shared/components/section-header/section-header';
 import { EducationDegree } from './components/education-degree/education-degree';
@@ -8,7 +9,7 @@ import { WUT_AMBASSADOR_PROFILE_URL } from './data/education-links';
 
 @Component({
   selector: 'app-education',
-  imports: [EducationDegree, SectionHeader],
+  imports: [EducationDegree, SectionHeader, ArrowIcon],
   templateUrl: './education.html',
   styleUrl: './education.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
