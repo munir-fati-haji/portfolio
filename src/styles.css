@@ -26,15 +26,9 @@ body {
   color: var(--mat-sys-on-surface);
 }
 
-.mobile-navbar__link.mat-mdc-icon-button {
-  --mat-icon-button-state-layer-color: var(--mat-sys-primary);
-
-  background: transparent;
-  color: var(--mat-sys-on-surface-variant);
-}
-
-.mobile-navbar__link.mat-mdc-icon-button.mobile-navbar__link--active {
-  color: var(--mat-sys-primary);
+/* The page stays still while the phone menu is open. */
+.portfolio--menu-open {
+  overflow: hidden;
 }
 
 .mat-mdc-icon-button {

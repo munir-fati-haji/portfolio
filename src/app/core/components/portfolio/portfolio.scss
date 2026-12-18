@@ -1,7 +1,7 @@
 @reference '../../../../styles.css';
 
 :host {
-  @apply flow-root min-h-full w-full overflow-x-clip pb-13 xl:pb-0;
+  @apply flow-root min-h-full w-full overflow-x-clip;
 
   max-width: 100vw;
 }

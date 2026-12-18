@@ -1,0 +1,136 @@
+@use 'sass:math';
+@reference '../../../../../../../../styles.css';
+
+// Below the navbar, the whole screen becomes the day's timetable.
+:host {
+  @apply pointer-events-none fixed inset-x-0 top-13 bottom-0 z-40 block xl:hidden;
+
+  visibility: hidden;
+  transition: visibility 0s linear 450ms;
+}
+
+:host(.mobile-menu--open) {
+  @apply pointer-events-auto;
+
+  visibility: visible;
+  transition: visibility 0s;
+}
+
+.mobile-menu__panel {
+  @apply flex h-full flex-col overflow-y-auto px-6 pt-8 pb-10 sm:px-10;
+
+  padding-bottom: calc(2.5rem + env(safe-area-inset-bottom));
+  background: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 450ms var(--portfolio-ease-out);
+}
+
+:host(.mobile-menu--open) .mobile-menu__panel {
+  clip-path: inset(0);
+}
+
+.mobile-menu__eyebrow {
+  @apply m-0 mb-6 flex items-center gap-3 text-[0.6875rem] tracking-[0.2em] uppercase;
+
+  color: var(--mat-sys-on-surface-variant);
+  font-family: var(--portfolio-mono-font);
+}
+
+.mobile-menu__eyebrow::before {
+  @apply block h-px w-8;
+
+  content: '';
+  background: var(--portfolio-accent-line);
+}
+
+.mobile-menu__list {
+  @apply m-0 flex list-none flex-col p-0;
+}
+
+.mobile-menu__item {
+  @apply border-b border-solid;
+
+  border-color: var(--mat-sys-outline-variant);
+  opacity: 0;
+  transform: translateY(0.75rem);
+  transition:
+    opacity 300ms ease,
+    transform 450ms var(--portfolio-ease-out);
+}
+
+:host(.mobile-menu--open) .mobile-menu__item {
+  opacity: 1;
+  transform: none;
+}
+
+// The rows arrive one after another, like a timetable being written.
+@for $i from 1 through 12 {
+  :host(.mobile-menu--open) .mobile-menu__item:nth-child(#{$i}) {
+    transition-delay: #{120 + ($i - 1) * 35}ms;
+  }
+}
+
+.mobile-menu__link {
+  @apply grid grid-cols-[3.5rem_1fr_auto] items-baseline gap-3 py-3 no-underline;
+
+  color: inherit;
+}
+
+.mobile-menu__time {
+  @apply text-xs tabular-nums;
+
+  color: var(--mat-sys-on-surface-variant);
+  font-family: var(--portfolio-mono-font);
+}
+
+.mobile-menu__label {
+  @apply text-[1.75rem] leading-tight sm:text-4xl;
+
+  font-family: var(--portfolio-display-font);
+  transition: transform 300ms var(--portfolio-ease-out);
+}
+
+.mobile-menu__arrow {
+  @apply text-lg;
+
+  color: var(--portfolio-accent-line);
+  opacity: 0;
+  transform: translateX(-0.5rem);
+  transition:
+    opacity 200ms ease,
+    transform 300ms var(--portfolio-ease-out);
+}
+
+.mobile-menu__link--active .mobile-menu__label {
+  font-style: italic;
+}
+
+.mobile-menu__link--active .mobile-menu__time {
+  color: var(--portfolio-accent-line);
+}
+
+.mobile-menu__link--active .mobile-menu__arrow {
+  opacity: 1;
+  transform: none;
+}
+
+.mobile-menu__link:hover .mobile-menu__label,
+.mobile-menu__link:focus-visible .mobile-menu__label {
+  transform: translateX(0.375rem);
+}
+
+.mobile-menu__link:hover .mobile-menu__arrow,
+.mobile-menu__link:focus-visible .mobile-menu__arrow {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-menu__panel,
+  .mobile-menu__item,
+  .mobile-menu__label,
+  .mobile-menu__arrow {
+    transition: none;
+  }
+}

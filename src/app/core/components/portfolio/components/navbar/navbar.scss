@@ -13,6 +13,47 @@
   @apply mx-auto flex h-full w-full max-w-7xl items-center justify-between gap-6;
 }
 
+.navbar__start {
+  @apply flex items-center gap-3;
+}
+
+// Two lines that cross into an X when the menu is open. Phones and tablets only.
+.navbar__menu-toggle {
+  @apply relative -ml-2 flex size-10 cursor-pointer flex-col items-center justify-center gap-1.5 border-0 bg-transparent p-0 xl:hidden;
+
+  color: var(--mat-sys-on-surface);
+}
+
+.navbar__menu-line {
+  @apply block h-0.5 w-5.5;
+
+  background: currentcolor;
+  transition: transform 350ms var(--portfolio-ease-out);
+}
+
+.navbar__menu-line--bottom {
+  @apply w-3.5 self-center;
+
+  translate: -0.25rem 0;
+}
+
+.navbar__menu-toggle--open .navbar__menu-line--top {
+  transform: translateY(0.25rem) rotate(45deg);
+}
+
+.navbar__menu-toggle--open .navbar__menu-line--bottom {
+  @apply w-5.5;
+
+  translate: 0 0;
+  transform: translateY(-0.25rem) rotate(-45deg);
+}
+
+.navbar__menu-toggle:hover .navbar__menu-line--bottom {
+  @apply w-5.5;
+
+  translate: 0 0;
+}
+
 .navbar__brand {
   @apply text-2xl leading-none no-underline;
 

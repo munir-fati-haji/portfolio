@@ -1,8 +1,22 @@
 <header class="navbar__root">
   <div class="navbar__layout">
-    <a class="navbar__brand" routerLink="/" aria-label="Go to home">
-      {{ brand }}<span class="navbar__brand-dot" aria-hidden="true">.</span>
-    </a>
+    <div class="navbar__start">
+      <button
+        class="navbar__menu-toggle"
+        type="button"
+        aria-controls="mobile-menu"
+        [class.navbar__menu-toggle--open]="menuOpen()"
+        [attr.aria-expanded]="menuOpen()"
+        [attr.aria-label]="menuOpen() ? 'Close menu' : 'Open menu'"
+        (click)="toggleMenu()">
+        <span class="navbar__menu-line navbar__menu-line--top" aria-hidden="true"></span>
+        <span class="navbar__menu-line navbar__menu-line--bottom" aria-hidden="true"></span>
+      </button>
+
+      <a class="navbar__brand" routerLink="/" aria-label="Go to home" (click)="menuOpen.set(false)">
+        {{ brand }}<span class="navbar__brand-dot" aria-hidden="true">.</span>
+      </a>
+    </div>
 
     <nav aria-label="Primary navigation" class="navbar__nav">
       @for (link of links; track link.label) {
@@ -30,4 +44,4 @@
   </div>
 </header>
 
-<app-mobile-navbar [links]="links" />
+<app-mobile-menu [links]="links" [(open)]="menuOpen" />

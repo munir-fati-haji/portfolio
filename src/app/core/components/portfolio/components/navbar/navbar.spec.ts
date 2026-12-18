@@ -3,7 +3,7 @@ import { MockBuilder, MockRender, ngMocks } from 'ng-mocks';
 import { vi } from 'vitest';
 
 import { ThemeService } from '@core/services/theme/theme.service';
-import { MobileNavbar } from './components/mobile-navbar/mobile-navbar';
+import { MobileMenu } from './components/mobile-menu/mobile-menu';
 import { NAVBAR_BRAND } from './data/navbar-brand';
 import { NAVBAR_LINKS } from './data/navbar-links';
 import { Navbar } from './navbar';
@@ -19,7 +19,7 @@ describe('Navbar', () => {
   beforeEach(() => {
     themeService.toggleTheme.mockClear();
 
-    return MockBuilder(Navbar).mock(MobileNavbar).provide({ provide: ThemeService, useValue: themeService });
+    return MockBuilder(Navbar).mock(MobileMenu).provide({ provide: ThemeService, useValue: themeService });
   });
 
   it('renders brand and navigation links from data', () => {
@@ -33,12 +33,24 @@ describe('Navbar', () => {
     });
   });
 
-  it('passes navigation data to the mobile island', () => {
+  it('passes navigation data to the phone menu', () => {
     MockRender(Navbar);
 
-    const mobileNavbar = ngMocks.find(MobileNavbar);
+    expect(ngMocks.input(ngMocks.find(MobileMenu), 'links')).toEqual(NAVBAR_LINKS);
+  });
 
-    expect(ngMocks.input(mobileNavbar, 'links')).toEqual(NAVBAR_LINKS);
+  it('opens and closes the phone menu from the menu button', () => {
+    const fixture = MockRender(Navbar);
+    const toggle = ngMocks.find('.navbar__menu-toggle');
+
+    expect(ngMocks.input(ngMocks.find(MobileMenu), 'open')).toBe(false);
+    expect(toggle.attributes['aria-expanded']).toBe('false');
+
+    ngMocks.click(toggle);
+    fixture.detectChanges();
+
+    expect(ngMocks.input(ngMocks.find(MobileMenu), 'open')).toBe(true);
+    expect(toggle.attributes['aria-label']).toBe('Close menu');
   });
 
   it('toggles the theme when the theme button is clicked', () => {
