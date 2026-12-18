@@ -3,20 +3,26 @@
   alt=""
   aria-hidden="true"
   draggable="false"
+  loading="eager"
+  ngSrcset="48w"
+  sizes="48px"
   [ngSrc]="photo().src"
   [width]="photo().width"
-  [height]="photo().height"
-  [priority]="priority()" />
+  [height]="photo().height" />
 <img
   class="hero-live-photo__image"
   draggable="false"
+  ngSrcset="480w, 960w, 1600w"
+  sizes="(min-width: 64rem) 34rem, 88vw"
   [ngSrc]="photo().src"
   [width]="photo().width"
   [height]="photo().height"
+  [loading]="loading()"
   [priority]="priority()"
-  [alt]="photo().alt" />
+  [alt]="photo().alt"
+  (load)="loaded.set(true)" />
 
-@if (photo().video && active()) {
+@if (showClip()) {
   <video
     #video
     class="hero-live-photo__video"
@@ -28,5 +34,7 @@
     [src]="photo().video"
     (playing)="playing.set(true)"
     (ended)="playing.set(false)"></video>
+}
+@if (isLive()) {
   <span class="hero-live-photo__badge"><span class="hero-live-photo__ring"></span>Live</span>
 }
