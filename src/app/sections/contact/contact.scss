@@ -1,9 +1,9 @@
+@use '../../../styles/palettes';
 @reference '../../../styles.css';
 
 /* -------------------------------------------------------------------------
-   Night. The last chapter of the day is always dark, whatever the site
-   theme: the section switches its own colour scheme, so every Material
-   role inside it resolves to its night value.
+   Evening. The last chapter ends on the sea at sunset: golden hour first,
+   then the sky falls to twilight and the closing line turns to cream.
    ------------------------------------------------------------------------- */
 
 :host {
@@ -185,11 +185,11 @@
 
   background: light-dark(var(--mat-sys-surface), var(--mat-sys-on-surface));
   opacity: 0;
-  transition: opacity 3s var(--portfolio-ease-out) 6s;
 }
 
 :host(.reveal--visible) .contact__star {
   opacity: 0.7;
+  transition: opacity 3s var(--portfolio-ease-out) 6s;
 }
 
 :host(.reveal--visible) .contact__star--two,
@@ -226,11 +226,16 @@
 .contact__goodnight {
   @apply absolute inset-x-0 top-8 m-0 px-5 text-center text-balance sm:top-12 lg:top-16;
 
-  color: var(--mat-sys-on-surface);
+  color: light-dark(var(--mat-sys-on-surface), #{palettes.$horizon-night-ink});
   font-family: var(--portfolio-display-font);
   font-size: clamp(2rem, 5.6vw, 5rem);
   font-style: italic;
   line-height: 1.05;
+}
+
+:host(.reveal--visible) .contact__goodnight {
+  color: palettes.$horizon-night-ink;
+  transition: color 1.6s ease 6.4s;
 }
 
 @media (width >= 40rem) {
@@ -252,7 +257,8 @@
   .contact__email-domain,
   .contact__profile-label,
   .contact__profile-arrow,
-  .contact__star {
+  :host(.reveal--visible) .contact__goodnight,
+  :host(.reveal--visible) .contact__star {
     transition: none;
   }
 }
