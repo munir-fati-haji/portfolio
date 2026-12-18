@@ -2,7 +2,7 @@ import { ExperienceMetric } from '../models/experience-metric.model';
 
 export const EXPERIENCE_METRICS: ExperienceMetric[] = [
   {
-    value: '3+',
+    value: '4',
     label: 'Years experience',
   },
   {
