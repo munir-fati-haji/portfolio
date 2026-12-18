@@ -3,15 +3,17 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Subject, switchMap, timer } from 'rxjs';
 import { ThemeService } from '@core/services/theme/theme.service';
 import { HeroLivePhoto } from '../hero-live-photo/hero-live-photo';
-import { HERO_POSTCARD_PHOTOS } from '../../data/hero-postcard-photos';
+import { HERO_PHOTO_GROUPS } from '../../data/hero-postcard-photos';
+import { PHOTO_RANDOM } from '../../tokens/photo-random.token';
+import { arrangePhotos } from '../../utils/arrange-photos';
 
 const SWIPE_DISTANCE = 40;
 const TOSS_DURATION = 650;
 
 /**
- * A small stack of illustrated photos. Click, tap, swipe or use the arrow
- * keys to flip to the next one; the top card gently nudges until the
- * visitor has tried it once.
+ * A stack of my photos, in a fresh mixed order on every visit. Click, tap,
+ * swipe or use the arrow keys to flip to the next one; the top card gently
+ * nudges until the visitor has tried it once.
  */
 @Component({
   selector: 'app-hero-postcard',
@@ -20,7 +22,7 @@ const TOSS_DURATION = 650;
   styleUrl: './hero-postcard.scss',
 })
 export class HeroPostcard {
-  protected readonly photos = HERO_POSTCARD_PHOTOS;
+  protected readonly photos = arrangePhotos(HERO_PHOTO_GROUPS, inject(PHOTO_RANDOM));
   protected readonly current = signal(0);
   protected readonly tossing = signal<number | null>(null);
   protected readonly touched = signal(false);

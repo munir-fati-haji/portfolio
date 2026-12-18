@@ -31,7 +31,7 @@ describe('HeroLivePhoto', () => {
 
   it('shows the photo at its own size', () => {
     MockRender(HeroLivePhoto, { photo: livePhoto, active: false });
-    const image = ngMocks.find('img').nativeElement as HTMLImageElement;
+    const image = ngMocks.find('.hero-live-photo__image').nativeElement as HTMLImageElement;
 
     expect(image.getAttribute('src')).toBe(livePhoto.src);
     expect(image.getAttribute('width')).toBe('1200');
