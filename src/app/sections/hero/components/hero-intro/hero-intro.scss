@@ -1,32 +1,208 @@
 @reference '../../../../../styles.css';
 
-.hero-intro__content {
-  @apply max-w-2xl min-w-0;
+@keyframes hero-rule-draw {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
 }
 
-.hero-intro__eyebrow,
-.hero-intro__name {
-  color: var(--mat-sys-primary);
+// The intro's parts sit straight in the hero grid.
+:host {
+  display: contents;
 }
 
-.hero-intro__eyebrow {
-  @apply mb-4 text-sm font-medium uppercase tracking-wide;
+/* -------------------------------------------------------------------------
+   Scene: sky above a horizon, sea below it. The sun lives on the horizon.
+   ------------------------------------------------------------------------- */
+
+.hero-intro__scene {
+  @apply relative col-span-full grid grid-rows-[1fr_auto];
+
+  --horizon-sea-height: 5rem;
+  --horizon-sun-size: 3.75rem;
+  --horizon-sun-x: 78%;
+
+  min-height: 25rem;
 }
 
+.hero-intro__sky {
+  @apply relative flex flex-col justify-between gap-10 overflow-hidden pt-4 sm:pt-8;
+}
+
+// A printed dateline across the top of the sky.
+.hero-intro__dateline {
+  @apply relative flex items-center gap-3 text-[0.6875rem] uppercase tracking-[0.22em] sm:gap-5;
+
+  color: var(--mat-sys-on-surface-variant);
+  font-family: var(--portfolio-mono-font);
+  animation: portfolio-rise 900ms var(--portfolio-ease-out) both;
+}
+
+.hero-intro__place {
+  @apply whitespace-nowrap;
+
+  color: var(--mat-sys-on-surface);
+}
+
+.hero-intro__coords {
+  @apply hidden whitespace-nowrap md:inline;
+}
+
+.hero-intro__dateline-rule {
+  @apply block h-px min-w-6 flex-1 origin-left;
+
+  background: var(--portfolio-accent-line);
+  animation: hero-rule-draw 1400ms var(--portfolio-ease-out) 400ms both;
+}
+
+.hero-intro__now {
+  @apply flex items-center gap-2 whitespace-nowrap;
+}
+
+.hero-intro__time {
+  color: var(--mat-sys-on-surface);
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-intro__status-dot {
+  @apply relative block size-2 rounded-full;
+
+  background: var(--mat-sys-primary);
+}
+
+.hero-intro__status-dot::after {
+  @apply absolute inset-0 rounded-full;
+
+  content: '';
+  background: var(--mat-sys-primary);
+  animation: portfolio-pulse 2.4s var(--portfolio-ease-out) infinite;
+}
+
+// The greeting sits on the horizon line.
 .hero-intro__title {
-  @apply text-5xl font-medium leading-tight tracking-tight sm:text-6xl lg:text-7xl;
+  @apply relative flex flex-col;
+
+  font-family: var(--portfolio-display-font);
+  font-weight: 400;
 }
 
+.hero-intro__greeting {
+  @apply text-2xl sm:text-4xl lg:text-5xl;
+
+  color: var(--mat-sys-on-surface-variant);
+  font-style: italic;
+  animation: portfolio-rise 900ms var(--portfolio-ease-out) 150ms both;
+}
+
+.hero-intro__name {
+  @apply -mb-1 text-[3.75rem] leading-[0.95] tracking-tight sm:-mb-2 sm:text-8xl lg:text-[9.5rem];
+
+  animation: portfolio-rise 1000ms var(--portfolio-ease-out) 300ms both;
+}
+
+// The sea runs edge to edge; its inner box lines up with the page grid.
+.hero-intro__sea {
+  @apply relative block;
+
+  height: var(--horizon-sea-height);
+}
+
+// The role, written along the water just under the horizon.
 .hero-intro__role {
-  @apply mt-5 text-2xl font-medium sm:text-3xl;
+  @apply absolute top-3 left-0 block max-w-[55%] text-[0.6875rem] uppercase leading-5 tracking-[0.24em] sm:top-4 sm:max-w-none sm:text-xs;
+
+  color: var(--mat-sys-on-surface);
+  font-family: var(--portfolio-mono-font);
+  animation: portfolio-rise 900ms var(--portfolio-ease-out) 600ms both;
+}
+
+/* -------------------------------------------------------------------------
+   Copy below the scene.
+   ------------------------------------------------------------------------- */
+
+.hero-intro__copy {
+  @apply col-span-full min-w-0 lg:col-span-7 lg:row-start-2;
+
+  animation: portfolio-rise 900ms var(--portfolio-ease-out) 500ms both;
+}
+
+.hero-intro__tagline {
+  @apply max-w-2xl text-3xl leading-tight sm:text-4xl lg:text-5xl;
+
+  font-family: var(--portfolio-display-font);
+}
+
+.hero-intro__highlight {
+  @apply relative inline-block;
+
+  color: var(--mat-sys-primary);
+  font-style: italic;
+}
+
+.hero-intro__scribble {
+  @apply absolute -bottom-2 left-0 h-3 w-full overflow-visible;
+
+  fill: none;
+  stroke: var(--portfolio-accent-line);
+  stroke-linecap: round;
+  stroke-width: 3.5;
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+  animation: portfolio-draw 1100ms var(--portfolio-ease-out) 1300ms forwards;
 }
 
 .hero-intro__description {
-  @apply mt-6 max-w-full text-lg leading-8 sm:max-w-xl;
+  @apply mt-6 max-w-xl text-xl leading-[1.45] sm:text-[1.375rem];
 
   color: var(--mat-sys-on-surface-variant);
+  font-family: var(--portfolio-display-font);
+  text-wrap: pretty;
+}
+
+.hero-intro__description em {
+  color: var(--mat-sys-on-surface);
+  font-style: italic;
+  text-decoration: underline;
+  text-decoration-color: var(--portfolio-accent-line);
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.18em;
 }
 
 .hero-intro__actions {
-  @apply mt-8 flex flex-wrap gap-4;
+  @apply mt-8 flex flex-wrap items-center gap-3;
+}
+
+.hero-intro__primary mat-icon {
+  transition: transform 300ms var(--portfolio-ease-spring);
+}
+
+.hero-intro__primary:hover mat-icon {
+  transform: translateX(0.25rem);
+}
+
+.hero-intro__skills {
+  @apply order-2 col-span-full block min-w-0 lg:order-none lg:col-span-7 lg:row-start-3;
+
+  animation: portfolio-rise 900ms var(--portfolio-ease-out) 700ms both;
+}
+
+@media (width >= 40rem) {
+  .hero-intro__scene {
+    min-height: min(70svh, 38rem);
+
+    --horizon-sea-height: 7rem;
+    --horizon-sun-size: 5rem;
+    --horizon-sun-x: 80%;
+  }
+}
+
+@media (width >= 64rem) {
+  .hero-intro__scene {
+    --horizon-sun-size: 6.5rem;
+    --horizon-sun-x: 56%;
+  }
 }

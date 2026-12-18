@@ -1,5 +1,19 @@
-<app-section-header class="projects__header" [eyebrow]="eyebrow" [title]="title" [description]="description" />
+<div class="projects__inner">
+  <div class="projects__opening">
+    <app-section-header class="projects__header" [eyebrow]="eyebrow" [title]="title" [description]="description" />
 
-@for (project of projects; track project.title) {
-  <app-project-card class="projects__card" [project]="project" />
-}
+    <p class="projects__tally" aria-hidden="true">
+      <span class="projects__tally-label">{{ indexLabel }}</span>
+      <span class="projects__tally-count">{{ projects.length | number: '2.0-0' }}</span>
+      {{ entriesLabel }}
+    </p>
+  </div>
+
+  <ol class="projects__index" [attr.aria-label]="indexLabel">
+    @for (project of projects; track project.title) {
+      <li class="projects__item">
+        <app-project-entry [project]="project" [position]="$index + 1" />
+      </li>
+    }
+  </ol>
+</div>

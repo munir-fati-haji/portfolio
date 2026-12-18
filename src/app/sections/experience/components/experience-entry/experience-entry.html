@@ -1,0 +1,30 @@
+<article class="experience-entry" [class.experience-entry--current]="isCurrent()">
+  <p class="experience-entry__index" aria-hidden="true">{{ entryNumber() }}</p>
+
+  <p class="experience-entry__period">
+    <span class="experience-entry__year">{{ startYear() }}</span>
+    <span class="experience-entry__range">
+      {{ periodStart() }} – {{ endLabel() }}
+      @if (isCurrent()) {
+        <span class="experience-entry__pulse" aria-hidden="true"></span>
+      }
+    </span>
+  </p>
+
+  <div class="experience-entry__body">
+    <h3 class="experience-entry__role">
+      <button type="button" class="experience-entry__open" (click)="openDetails()">
+        <span class="experience-entry__role-text">
+          {{ experience().role }}
+          <span class="experience-entry__arrow" aria-hidden="true">→</span>
+        </span>
+        <span class="sr-only">, read the full entry</span>
+      </button>
+    </h3>
+    <p class="experience-entry__where">{{ experience().company }} · {{ experience().location }}</p>
+    <p class="experience-entry__summary">{{ experience().summary }}</p>
+  </div>
+
+  <p class="experience-entry__focus">{{ experience().type }}</p>
+  <p class="experience-entry__cue" aria-hidden="true">Read the entry →</p>
+</article>

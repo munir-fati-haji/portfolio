@@ -1,0 +1,185 @@
+@reference '../../../../../styles.css';
+
+.experience-entry {
+  @apply relative grid grid-cols-[2.25rem_minmax(0,1fr)_auto] gap-x-3 gap-y-5 py-8 sm:grid-cols-[3rem_minmax(0,1fr)_auto] sm:py-10 lg:grid-cols-[3rem_12rem_minmax(0,1fr)_10rem] lg:gap-x-10 lg:gap-y-2 lg:py-12;
+
+  grid-template-areas:
+    'index period period'
+    'body body body'
+    'focus focus cue';
+}
+
+.experience-entry:hover,
+.experience-entry:focus-within {
+  --entry-hover: 1;
+}
+
+.experience-entry__index {
+  @apply pt-1 text-[0.6875rem] leading-4 tracking-[0.18em];
+
+  grid-area: index;
+  color: var(--mat-sys-on-surface-variant);
+  font-family: var(--portfolio-mono-font);
+}
+
+.experience-entry__period {
+  @apply flex min-w-0 flex-wrap items-baseline gap-x-4 gap-y-2 lg:flex-col lg:gap-y-3;
+
+  grid-area: period;
+}
+
+.experience-entry__year {
+  @apply text-2xl leading-none sm:text-3xl lg:text-[2.5rem];
+
+  color: var(--mat-sys-primary);
+  font-family: var(--portfolio-mono-font);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+}
+
+.experience-entry__range {
+  @apply inline-flex items-center gap-2 text-[0.6875rem] uppercase leading-4 tracking-[0.14em];
+
+  color: var(--mat-sys-on-surface-variant);
+  font-family: var(--portfolio-mono-font);
+}
+
+.experience-entry__pulse {
+  @apply relative inline-block h-2 w-2 rounded-full;
+
+  background: var(--mat-sys-primary);
+}
+
+.experience-entry__pulse::after {
+  @apply absolute inset-0 rounded-full;
+
+  content: '';
+  background: var(--mat-sys-primary);
+  animation: portfolio-pulse 2.4s var(--portfolio-ease-out) infinite;
+}
+
+.experience-entry__body {
+  @apply min-w-0;
+
+  grid-area: body;
+}
+
+.experience-entry__role {
+  @apply text-[1.875rem] leading-[1.05] sm:text-[2.5rem] lg:text-[3.25rem];
+
+  font-family: var(--portfolio-display-font);
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+.experience-entry__open {
+  @apply cursor-pointer text-left;
+
+  color: var(--mat-sys-on-surface);
+  font: inherit;
+  overflow-wrap: anywhere;
+}
+
+.experience-entry__open::after {
+  @apply absolute inset-0;
+
+  content: '';
+}
+
+.experience-entry__open:focus-visible {
+  outline: none;
+}
+
+.experience-entry__open:focus-visible::after {
+  @apply -left-3 sm:-left-5;
+
+  border-left: 2px solid var(--mat-sys-primary);
+}
+
+.experience-entry__role-text {
+  @apply relative inline-block;
+
+  transform: translateX(calc(var(--entry-hover, 0) * 0.75rem));
+  transition: transform 500ms var(--portfolio-ease-out);
+}
+
+.experience-entry__role-text::after {
+  @apply absolute -bottom-1 left-0 h-px w-full;
+
+  content: '';
+  background: var(--portfolio-accent-line);
+  transform: scaleX(var(--entry-hover, 0));
+  transform-origin: left;
+  transition: transform 600ms var(--portfolio-ease-out);
+}
+
+.experience-entry__arrow {
+  @apply inline-block pl-1;
+
+  color: var(--mat-sys-primary);
+  font-style: italic;
+  opacity: var(--entry-hover, 0);
+  transform: translateX(calc((1 - var(--entry-hover, 0)) * -0.5em));
+  transition:
+    opacity 400ms var(--portfolio-ease-out),
+    transform 500ms var(--portfolio-ease-out);
+}
+
+.experience-entry__where {
+  @apply mt-4 text-[0.6875rem] uppercase leading-5 tracking-[0.16em] sm:text-xs;
+
+  color: var(--mat-sys-primary);
+  font-family: var(--portfolio-mono-font);
+}
+
+.experience-entry__summary {
+  @apply mt-3 max-w-2xl text-sm leading-7 sm:text-base;
+
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.experience-entry__focus,
+.experience-entry__cue {
+  @apply self-end text-[0.6875rem] uppercase leading-4 tracking-[0.14em];
+
+  font-family: var(--portfolio-mono-font);
+}
+
+.experience-entry__focus {
+  @apply lg:self-start lg:pt-2 lg:text-right;
+
+  grid-area: focus;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.experience-entry__cue {
+  @apply whitespace-nowrap text-right;
+
+  grid-area: cue;
+  color: var(--mat-sys-primary);
+}
+
+@media (width >= 64rem) {
+  .experience-entry {
+    grid-template-areas:
+      'index period body focus'
+      'index period body cue';
+  }
+
+  .experience-entry__cue {
+    @apply hidden;
+  }
+}
+
+@media (hover: none) {
+  .experience-entry__arrow {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experience-entry__pulse::after {
+    animation: none;
+  }
+}

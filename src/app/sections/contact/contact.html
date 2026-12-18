@@ -1,12 +1,69 @@
-<app-section-header class="contact__header" [eyebrow]="eyebrow" [title]="title" [description]="description" />
+<div class="contact__inner">
+  <app-section-header class="contact__header" [eyebrow]="eyebrow" [title]="title" [description]="description" />
 
-@for (link of contactLinks; track link.label) {
-  <app-contact-link-card
-    class="contact__link-card"
-    [class.contact__link-card--first]="$first"
-    [class.contact__link-card--second]="$index === 1"
-    [class.contact__link-card--third]="$index === 2"
-    [link]="link"
-    [isCopied]="copiedLabel() === link.label"
-    (copyRequested)="copyContactValue($event)" />
-}
+  <div class="contact__sign-off">
+    <p class="contact__kicker">
+      <span class="contact__index">01</span>
+      {{ emailKicker }}
+    </p>
+
+    <a class="contact__email" [href]="email.href" [attr.aria-label]="`Email ${email.value}`">
+      <span class="contact__email-local">{{ emailLocalPart }}</span>
+      <span class="contact__email-domain">{{ emailDomain }}</span>
+      <span class="contact__email-rule" aria-hidden="true"></span>
+    </a>
+
+    <app-contact-copy-button
+      class="contact__email-copy"
+      text="Copy address"
+      [accessibleLabel]="`Copy email address ${email.value}`"
+      [copied]="copiedLabel() === email.label"
+      (copyRequested)="copy(email)" />
+  </div>
+
+  <div class="contact__elsewhere">
+    <p class="contact__kicker">
+      <span class="contact__index">02</span>
+      {{ profilesKicker }}
+    </p>
+
+    <ul class="contact__profiles">
+      @for (profile of profiles; track profile.label) {
+        <li class="contact__profile">
+          <a
+            class="contact__profile-link"
+            target="_blank"
+            rel="noopener noreferrer"
+            [href]="profile.href"
+            [attr.aria-label]="`${profile.label}, ${profile.value} (opens in a new tab)`">
+            <span class="contact__profile-label">{{ profile.label }}</span>
+            <span class="contact__profile-value">{{ profile.value }}</span>
+            <span class="contact__profile-arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <app-contact-copy-button
+            class="contact__profile-copy"
+            text="Copy"
+            [accessibleLabel]="`Copy ${profile.label} link ${profile.value}`"
+            [copied]="copiedLabel() === profile.label"
+            (copyRequested)="copy(profile)" />
+        </li>
+      }
+    </ul>
+  </div>
+
+  <p class="contact__announcer" aria-live="polite">{{ announcement() }}</p>
+</div>
+
+<div class="contact__finale">
+  <app-horizon-scene variant="sunset" />
+  <div class="contact__sky" aria-hidden="true">
+    <span class="contact__star contact__star--one"></span>
+    <span class="contact__star contact__star--two"></span>
+    <span class="contact__star contact__star--three"></span>
+    <span class="contact__star contact__star--four"></span>
+    <span class="contact__star contact__star--five"></span>
+  </div>
+  <div class="contact__sea" aria-hidden="true"></div>
+  <p class="contact__goodnight">{{ goodnight }}</p>
+</div>

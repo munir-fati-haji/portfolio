@@ -54,6 +54,12 @@ export const portfolioSectionRoutes: Routes = [
     loadComponent: loadPortfolioComponent,
   },
   {
+    path: 'community',
+    title: 'Community | Munir Fati Haji',
+    data: { sectionId: 'community' },
+    loadComponent: loadPortfolioComponent,
+  },
+  {
     path: 'contact',
     title: 'Contact | Munir Fati Haji',
     data: { sectionId: 'contact' },

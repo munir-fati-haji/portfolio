@@ -1,0 +1,338 @@
+@use 'sass:list';
+@reference '../../../styles.css';
+
+// 19:00 · After hours. An evening band with a warm glow.
+:host {
+  @apply block w-full;
+
+  background: color-mix(in srgb, var(--mat-sys-tertiary-container) 16%, var(--mat-sys-surface));
+}
+
+.community__inner {
+  @apply mx-auto grid w-full max-w-7xl gap-y-16 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-20 lg:px-12 lg:py-36;
+}
+
+.community__header {
+  @apply min-w-0 lg:col-span-7;
+}
+
+.community__story {
+  @apply min-w-0 space-y-5 text-lg leading-8 lg:col-span-7 lg:row-start-2;
+
+  color: var(--mat-sys-on-surface);
+  text-wrap: pretty;
+}
+
+.community__story > p:first-child {
+  @apply text-2xl leading-snug sm:text-3xl;
+
+  font-family: var(--portfolio-display-font);
+  font-style: italic;
+}
+
+.community__stack {
+  @apply flex! flex-wrap gap-x-4 gap-y-1 pt-4 text-xs uppercase tracking-[0.18em];
+
+  color: var(--mat-sys-primary);
+  font-family: var(--portfolio-mono-font);
+}
+
+.community__stack > span:not(:last-child)::after {
+  @apply ml-4;
+
+  content: '/';
+  color: var(--portfolio-accent-line);
+}
+
+/* --- The receipt -------------------------------------------------------- */
+
+// Zigzag tear along the bottom edge.
+$teeth: 18;
+$tear: ();
+
+@for $i from 0 through $teeth * 2 {
+  $x: calc(100% * #{$teeth * 2 - $i} / #{$teeth * 2});
+  $y: if($i % 2 == 0, 100%, calc(100% - 0.5rem));
+  $tear: list.append($tear, $x $y, comma);
+}
+
+.community__printer {
+  @apply relative min-w-0 justify-self-center lg:col-span-4 lg:col-start-9 lg:row-span-2 lg:row-start-1 lg:self-start lg:justify-self-end;
+
+  width: min(100%, 21rem);
+}
+
+.community__printer-slot {
+  @apply relative z-10 block h-3 w-full border border-solid;
+
+  border-color: var(--mat-sys-outline);
+  background: var(--mat-sys-surface-container-highest);
+}
+
+.community__receipt-clip {
+  @apply mx-3 overflow-hidden pb-4;
+}
+
+.community__receipt {
+  @apply px-6 pt-6 pb-10 text-xs leading-6;
+
+  clip-path: polygon(0 0, 100% 0, #{$tear});
+  background: var(--mat-sys-surface-container-lowest);
+  color: var(--mat-sys-on-surface);
+  font-family: var(--portfolio-mono-font);
+  transform: translateY(-100%) rotate(0deg);
+  transition: transform 2200ms cubic-bezier(0.3, 0.9, 0.3, 1) 300ms;
+}
+
+:host(.reveal--visible) .community__receipt {
+  transform: translateY(0) rotate(-1.5deg);
+}
+
+.community__receipt-title {
+  @apply text-center text-sm font-medium uppercase tracking-[0.2em];
+}
+
+.community__receipt-meta,
+.community__receipt-thanks {
+  @apply text-center;
+
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.community__receipt-lines {
+  @apply my-4 border-y border-dashed py-3;
+
+  border-color: var(--mat-sys-outline);
+}
+
+.community__receipt-line {
+  @apply grid grid-cols-[1fr_auto] gap-x-3;
+}
+
+.community__receipt-detail {
+  @apply col-start-1 -mt-1 mb-1 text-[0.6875rem];
+
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.community__receipt-price {
+  @apply col-start-2 row-start-1 tabular-nums;
+}
+
+.community__receipt-total {
+  @apply flex justify-between border-b border-dashed pb-3 text-base font-medium uppercase;
+
+  border-color: var(--mat-sys-outline);
+}
+
+.community__receipt-total > span:last-child {
+  text-transform: none;
+}
+
+.community__receipt-paid {
+  @apply mt-4 text-center text-lg leading-snug normal-case;
+
+  font-family: var(--portfolio-display-font);
+  font-style: italic;
+}
+
+.community__receipt-thanks {
+  @apply mt-4 tracking-[0.2em];
+}
+
+/* --- Numbers ------------------------------------------------------------ */
+
+.community__stats {
+  @apply grid grid-cols-2 border-y border-solid sm:grid-cols-4 lg:col-span-12;
+
+  border-color: var(--mat-sys-outline-variant);
+}
+
+.community__stat {
+  @apply flex flex-col-reverse gap-2 border-solid px-4 py-6 sm:border-l sm:first:border-l-0 sm:first:pl-0;
+
+  border-color: var(--mat-sys-outline-variant);
+}
+
+.community__stat-value {
+  @apply text-4xl leading-none sm:text-5xl;
+
+  color: var(--mat-sys-primary);
+  font-family: var(--portfolio-display-font);
+}
+
+.community__stat-label {
+  @apply text-[0.6875rem] uppercase tracking-[0.18em];
+
+  color: var(--mat-sys-on-surface-variant);
+  font-family: var(--portfolio-mono-font);
+}
+
+/* --- Pipeline ----------------------------------------------------------- */
+
+.community__label {
+  @apply mb-10 text-[0.6875rem] uppercase tracking-[0.28em];
+
+  color: var(--mat-sys-on-surface-variant);
+  font-family: var(--portfolio-mono-font);
+}
+
+.community__pipeline {
+  @apply min-w-0 lg:col-span-12;
+}
+
+// Vertical on phones, a horizontal line on desktop. A sun travels along it.
+.community__steps {
+  @apply relative grid gap-8 border-l border-solid pl-8 lg:grid-cols-7 lg:gap-4 lg:border-t lg:border-l-0 lg:pt-8 lg:pl-0;
+
+  border-color: var(--mat-sys-on-surface);
+}
+
+.community__runner {
+  @apply pointer-events-none absolute top-0 -left-px block h-full w-0 lg:left-0 lg:h-0 lg:w-full;
+
+  container-type: size;
+}
+
+.community__runner-dot {
+  @apply absolute -left-1.5 block size-3 rounded-full lg:-top-1.5 lg:left-0;
+
+  background: var(--portfolio-accent-line);
+  opacity: 0;
+}
+
+:host(.reveal--visible) .community__runner-dot {
+  animation: community-run-down 7s var(--portfolio-ease-out) 800ms infinite;
+}
+
+.community__step {
+  @apply relative flex flex-col gap-1;
+}
+
+.community__step-node {
+  @apply absolute top-1.5 -left-[2.3rem] block size-2 lg:-top-[2.3rem] lg:left-0;
+
+  background: var(--mat-sys-on-surface);
+}
+
+.community__step-index {
+  @apply text-[0.6875rem];
+
+  color: var(--portfolio-accent-line);
+  font-family: var(--portfolio-mono-font);
+}
+
+.community__step-title {
+  @apply text-2xl leading-tight;
+
+  font-family: var(--portfolio-display-font);
+}
+
+.community__step-detail {
+  @apply text-sm leading-6;
+
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.community__step-env {
+  @apply mt-2 inline-block w-fit border border-solid px-1.5 py-0.5 text-[0.625rem] uppercase tracking-[0.16em];
+
+  border-color: var(--portfolio-accent-line);
+  color: var(--mat-sys-on-surface-variant);
+  font-family: var(--portfolio-mono-font);
+}
+
+.community__step-env::before {
+  content: 'env · ';
+}
+
+.community__step-env:empty {
+  @apply hidden;
+}
+
+.community__pipeline-note {
+  @apply -mt-2 mb-8 max-w-2xl text-base leading-7;
+
+  color: var(--mat-sys-on-surface-variant);
+}
+
+/* --- Credits ------------------------------------------------------------ */
+
+.community__credits {
+  @apply flex flex-col gap-6 border-t border-solid pt-8 sm:flex-row sm:items-center sm:justify-between lg:col-span-12;
+
+  border-color: var(--mat-sys-outline-variant);
+}
+
+.community__crew {
+  @apply max-w-xl text-xl leading-snug;
+
+  font-family: var(--portfolio-display-font);
+  font-style: italic;
+}
+
+.community__link {
+  @apply inline-flex items-center gap-3 border-b border-solid pb-1 text-sm font-semibold uppercase no-underline tracking-[0.16em];
+
+  border-color: currentcolor;
+  color: var(--mat-sys-primary);
+}
+
+.community__arrow {
+  transition: transform 400ms var(--portfolio-ease-spring);
+}
+
+.community__link:hover .community__arrow {
+  transform: translate(0.25rem, -0.25rem);
+}
+
+@keyframes community-run-down {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+
+  10%,
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(var(--community-run-length, 100cqh));
+  }
+}
+
+@media (width >= 64rem) {
+  :host(.reveal--visible) .community__runner-dot {
+    animation-name: community-run-across;
+  }
+}
+
+@keyframes community-run-across {
+  0% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+
+  10%,
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(var(--community-run-length, 100cqw));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .community__receipt {
+    transform: rotate(-1.5deg);
+    transition: none;
+  }
+
+  :host(.reveal--visible) .community__runner-dot {
+    animation: none;
+  }
+}

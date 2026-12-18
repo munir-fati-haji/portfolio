@@ -42,6 +42,11 @@ export const NAVBAR_LINKS: NavbarLink[] = [
     route: '/case-study',
   },
   {
+    label: 'Community',
+    icon: 'volunteer_activism',
+    route: '/community',
+  },
+  {
     label: 'Contact',
     icon: 'mail',
     route: '/contact',

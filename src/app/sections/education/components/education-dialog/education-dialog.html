@@ -1,48 +1,72 @@
-<header class="education-dialog__header">
-  <mat-icon aria-hidden="true">{{ education.icon }}</mat-icon>
+<aside class="journal-sheet__spine" aria-hidden="true">
+  <span class="journal-sheet__spine-text">
+    <span class="journal-sheet__spine-time">{{ moment.time }}</span> · {{ moment.label }}
+  </span>
+</aside>
 
-  <p class="education-dialog__company">{{ education.school }}</p>
+<div class="journal-sheet__page">
+  <div class="journal-sheet__bar">
+    <p class="journal-sheet__running-head">{{ moment.label }} / {{ entryNumber }} of {{ entryTotal }}</p>
+    <button class="journal-sheet__close" type="button" mat-dialog-close>
+      Close <span class="journal-sheet__glyph" aria-hidden="true">✕</span>
+    </button>
+  </div>
 
-  <h2 mat-dialog-title>{{ education.degree }}</h2>
+  <mat-dialog-content class="journal-sheet__content">
+    <header class="journal-sheet__header">
+      <span class="journal-sheet__watermark" aria-hidden="true">{{ graduationYear }}</span>
+      <p class="journal-sheet__kicker">{{ education.school }}</p>
+      <h2 class="journal-sheet__title" mat-dialog-title>{{ education.degree }}</h2>
+    </header>
 
-  <p class="education-dialog__meta">
-    <span>
-      <mat-icon aria-hidden="true">calendar_month</mat-icon>
-      {{ education.period }}
-    </span>
-    <span>
-      <mat-icon aria-hidden="true">location_on</mat-icon>
-      {{ education.location }}
-    </span>
-  </p>
-</header>
+    <div class="journal-sheet__ticket">
+      <p class="journal-sheet__stub">
+        <span class="journal-sheet__stub-label">Class of</span>
+        <span class="journal-sheet__stub-number">{{ graduationYear }}</span>
+      </p>
+      <span class="journal-sheet__perforation" aria-hidden="true"></span>
+      <dl class="journal-sheet__facts">
+        <div class="journal-sheet__fact">
+          <dt class="journal-sheet__fact-label">Studied</dt>
+          <dd class="journal-sheet__fact-value">{{ period }}</dd>
+        </div>
+        <div class="journal-sheet__fact">
+          <dt class="journal-sheet__fact-label">Where</dt>
+          <dd class="journal-sheet__fact-value">{{ education.location }}</dd>
+        </div>
+        <div class="journal-sheet__fact">
+          <dt class="journal-sheet__fact-label">Result</dt>
+          <dd class="journal-sheet__fact-value">{{ education.grade }}</dd>
+        </div>
+      </dl>
+    </div>
 
-<mat-dialog-content>
-  <mat-chip-set aria-label="Education details">
-    <mat-chip>{{ education.grade }}</mat-chip>
-  </mat-chip-set>
+    <p class="journal-sheet__lead">{{ education.description }}</p>
 
-  <p class="education-dialog__summary">{{ education.description }}</p>
+    <h3 class="journal-sheet__label">
+      What I took from it <span class="journal-sheet__count" aria-hidden="true">{{ highlightCount }}</span>
+    </h3>
+    <ol class="journal-sheet__list">
+      @for (highlight of education.highlights; track highlight) {
+        <li class="journal-sheet__item">
+          <span class="journal-sheet__number" aria-hidden="true">{{ highlightNumber($index) }}</span>
+          <span>{{ highlight }}</span>
+        </li>
+      }
+    </ol>
 
-  <mat-chip-set aria-label="Education skills">
-    @for (skill of education.skills; track skill.name) {
-      <mat-chip>
-        <mat-icon matChipAvatar aria-hidden="true">{{ skill.icon }}</mat-icon>
-        {{ skill.name }}
-      </mat-chip>
-    }
-  </mat-chip-set>
+    <h3 class="journal-sheet__label">Subjects</h3>
+    <p class="journal-sheet__line">
+      @for (subject of subjects; track subject) {
+        <span class="journal-sheet__subject">{{ subject }}</span>
+        @if (!$last) {
+          <span class="journal-sheet__slash" aria-hidden="true">/</span>
+        }
+      }
+    </p>
 
-  <mat-list aria-label="Education highlights">
-    @for (highlight of education.highlights; track highlight) {
-      <mat-list-item>
-        <mat-icon matListItemIcon aria-hidden="true">task_alt</mat-icon>
-        <span matListItemTitle>{{ highlight }}</span>
-      </mat-list-item>
-    }
-  </mat-list>
-</mat-dialog-content>
-
-<mat-dialog-actions align="end">
-  <button mat-flat-button mat-dialog-close type="button">Close</button>
-</mat-dialog-actions>
+    <footer class="journal-sheet__footer">
+      <button class="journal-sheet__back" type="button" mat-dialog-close>← Back to the page</button>
+    </footer>
+  </mat-dialog-content>
+</div>

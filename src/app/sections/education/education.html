@@ -1,40 +1,47 @@
-<app-section-header class="education__header" [eyebrow]="eyebrow" [title]="title" [description]="description" />
+<div class="education__inner">
+  <div class="education__opening">
+    <app-section-header class="education__header" [eyebrow]="eyebrow" [title]="title" [description]="description" />
 
-<mat-card class="education__stat-card education__stat-card--degrees" appearance="outlined">
-  <mat-card-content class="education__stat-content">
-    <mat-icon aria-hidden="true">school</mat-icon>
-    <p class="education__stat-value">2</p>
-    <p class="education__stat-label">Academic degrees</p>
-  </mat-card-content>
-</mat-card>
+    <aside class="education__aside">
+      <p class="education__tally">
+        <span>{{ degreeCount }} degrees</span>
+        <span>{{ certificateCount }} language certificates</span>
+      </p>
+      <a class="education__ambassador" target="_blank" rel="noopener noreferrer" [href]="ambassadorProfileUrl">
+        My student ambassador profile at Warsaw University of Technology
+        <span class="education__ambassador-arrow" aria-hidden="true">↗</span>
+      </a>
+    </aside>
+  </div>
 
-<mat-card class="education__stat-card education__stat-card--certificates" appearance="outlined">
-  <mat-card-content class="education__stat-content">
-    <mat-icon aria-hidden="true">translate</mat-icon>
-    <p class="education__stat-value">2</p>
-    <p class="education__stat-label">Language certificates</p>
-  </mat-card-content>
-</mat-card>
+  <ol class="education__degrees">
+    @for (education of educationItems; track education.degree) {
+      <li class="education__degree">
+        <app-education-degree [education]="education" [mirrored]="$odd" />
+      </li>
+    }
+  </ol>
 
-<button
-  mat-stroked-button
-  type="button"
-  class="education__ambassador-link"
-  (click)="openExternalUrl(ambassadorProfileUrl)">
-  Open Official WUT Ambassador Profile
-  <mat-icon class="education__external-icon" aria-hidden="true">open_in_new</mat-icon>
-</button>
+  <section class="education__stamps" aria-labelledby="education-stamps-title">
+    <div class="education__stamps-heading">
+      <p class="education__stamps-label">Language certificates</p>
+      <h3 id="education-stamps-title" class="education__stamps-title">{{ stampsHeadline }}</h3>
+    </div>
 
-<div class="education__items">
-  @for (education of educationItems; track education.degree) {
-    <app-education-card class="education__item" [education]="education" />
-  }
-</div>
-
-<p id="education-certificates-title" class="education__heading-title">Language Certificates</p>
-
-<div class="education__certificates">
-  @for (certificate of certificates; track certificate.school) {
-    <app-certificate-card class="education__certificate" [certificate]="certificate" />
-  }
+    <ul class="education__stamp-list">
+      @for (stamp of stamps; track stamp.title) {
+        <li class="education__stamp-row">
+          <p class="education__stamp" aria-hidden="true">
+            <span class="education__stamp-language">{{ stamp.language }}</span>
+            <span class="education__stamp-level">{{ stamp.level }}</span>
+          </p>
+          <div class="education__stamp-caption">
+            <p class="education__stamp-course">{{ stamp.course }} · {{ stamp.level }}</p>
+            <p class="education__stamp-meta">{{ stamp.school }}</p>
+            <p class="education__stamp-meta">{{ stamp.period }} · {{ stamp.location }}</p>
+          </div>
+        </li>
+      }
+    </ul>
+  </section>
 </div>

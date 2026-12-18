@@ -1,14 +1,14 @@
 import { MockBuilder, MockRender, ngMocks } from 'ng-mocks';
 
 import { SectionHeader } from '@shared/components/section-header/section-header';
-import { ExperienceCard } from './components/experience-card/experience-card';
+import { ExperienceEntry } from './components/experience-entry/experience-entry';
 import { EXPERIENCE_DESCRIPTION, EXPERIENCE_EYEBROW, EXPERIENCE_TITLE } from './data/experience-copy';
 import { EXPERIENCE_ITEMS } from './data/experience-items';
 import { EXPERIENCE_METRICS } from './data/experience-metrics';
 import { Experience } from './experience';
 
 describe('Experience', () => {
-  beforeEach(() => MockBuilder(Experience).mock(SectionHeader).mock(ExperienceCard));
+  beforeEach(() => MockBuilder(Experience).mock(SectionHeader).mock(ExperienceEntry));
 
   it('passes copy to the section header', () => {
     MockRender(Experience);
@@ -20,18 +20,27 @@ describe('Experience', () => {
     expect(ngMocks.input(sectionHeader, 'description')).toBe(EXPERIENCE_DESCRIPTION);
   });
 
-  it('renders metrics and experience cards from data', () => {
+  it('prints every metric as a figure with its label', () => {
     const fixture = MockRender(Experience);
     const nativeElement = fixture.nativeElement as HTMLElement;
-    const text = nativeElement.textContent;
-    const cards = ngMocks.findAll(ExperienceCard);
+    const labels = Array.from(nativeElement.querySelectorAll('.experience__tide-label')).map((el) =>
+      el.textContent.trim(),
+    );
+    const values = Array.from(nativeElement.querySelectorAll('.experience__tide-value')).map((el) =>
+      el.textContent.trim(),
+    );
 
-    EXPERIENCE_METRICS.forEach((metric) => {
-      expect(text).toContain(metric.value);
-      expect(text).toContain(metric.label);
-    });
+    expect(labels).toEqual(EXPERIENCE_METRICS.map((metric) => metric.label));
+    expect(values).toContain('v13 → v21');
+  });
 
-    expect(cards).toHaveLength(EXPERIENCE_ITEMS.length);
-    expect(ngMocks.input(cards[0], 'experience')).toEqual(EXPERIENCE_ITEMS[0]);
+  it('writes one logbook entry per role, numbered in order', () => {
+    MockRender(Experience);
+
+    const entries = ngMocks.findAll(ExperienceEntry);
+
+    expect(entries).toHaveLength(EXPERIENCE_ITEMS.length);
+    expect(ngMocks.input(entries[0], 'experience')).toEqual(EXPERIENCE_ITEMS[0]);
+    expect(ngMocks.input(entries[1], 'index')).toBe(1);
   });
 });

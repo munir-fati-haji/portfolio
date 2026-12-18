@@ -1,26 +1,62 @@
-<p class="hero-intro__eyebrow">Portfolio</p>
+<div class="hero-intro__scene">
+  <app-horizon-scene variant="sunrise" />
 
-<h1 class="hero-intro__title">
-  Hi, I'm
-  <span class="hero-intro__name">
-    {{ name() }}
-  </span>
-</h1>
+  <div class="hero-intro__sky">
+    <p class="hero-intro__dateline">
+      <span class="hero-intro__place">Wrocław, Poland</span>
+      <span class="hero-intro__coords" aria-hidden="true">51°06′N 17°02′E</span>
+      <span class="hero-intro__dateline-rule" aria-hidden="true"></span>
+      <span class="hero-intro__now">
+        <span class="hero-intro__status-dot" aria-hidden="true"></span>
+        <time class="hero-intro__time">{{ localTime() }}</time>
+        <span class="hero-intro__time-label">local</span>
+      </span>
+    </p>
 
-<h2 class="hero-intro__role">
-  {{ role() }}
-</h2>
+    <h1 class="hero-intro__title">
+      <span class="hero-intro__greeting">{{ greeting() }},</span>
+      <span class="hero-intro__name">I'm {{ name() }}.</span>
+    </h1>
+  </div>
 
-<p class="hero-intro__description">
-  {{ description() }}
-</p>
-
-<app-hero-skills [groups]="skills()" />
-
-<div class="hero-intro__actions">
-  <button mat-flat-button type="button" routerLink="/projects">View Projects</button>
-
-  <button mat-stroked-button type="button" (click)="downloadCv()">Download CV</button>
-
-  <button mat-stroked-button type="button" routerLink="/contact">Contact Me</button>
+  <div class="hero-intro__sea">
+    <span class="hero-intro__role">{{ role() }}</span>
+  </div>
 </div>
+
+<div class="hero-intro__copy">
+  <p class="hero-intro__tagline">
+    I build
+    <em class="hero-intro__highlight"
+      >calm<svg class="hero-intro__scribble" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M3 13 C 40 5, 80 4, 118 9 S 176 15, 197 7" /></svg
+    ></em>
+    interfaces for busy enterprise apps.
+  </p>
+
+  <p class="hero-intro__description">
+    @for (segment of description() | emphasis; track $index) {
+      @if (segment.emphasis) {
+        <em>{{ segment.text }}</em>
+      } @else {
+        <span>{{ segment.text }}</span>
+      }
+    }
+  </p>
+
+  <div class="hero-intro__actions">
+    <button mat-flat-button type="button" class="hero-intro__primary" routerLink="/projects">
+      See my work
+      <mat-icon iconPositionEnd aria-hidden="true">arrow_forward</mat-icon>
+    </button>
+
+    <button mat-stroked-button type="button" (click)="downloadCv()">
+      <mat-icon aria-hidden="true">download</mat-icon>
+      Download CV
+    </button>
+
+    <button mat-button type="button" routerLink="/contact">Say hello</button>
+  </div>
+</div>
+
+<app-hero-skills class="hero-intro__skills" [groups]="skills()" />

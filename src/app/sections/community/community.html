@@ -1,0 +1,80 @@
+<div class="community__inner">
+  <app-section-header class="community__header" [eyebrow]="eyebrow" [title]="title" [description]="description" />
+
+  <!-- A volunteer's receipt, printed as the section comes into view. -->
+  <div class="community__printer">
+    <span class="community__printer-slot" aria-hidden="true"></span>
+    <div class="community__receipt-clip">
+      <section class="community__receipt" aria-labelledby="community-receipt-title">
+        <h3 id="community-receipt-title" class="community__receipt-title">ECAP · volunteer receipt</h3>
+        <p class="community__receipt-meta">uecap.pl · since Jul 2026</p>
+
+        <dl class="community__receipt-lines">
+          @for (line of receipt; track line.item) {
+            <div class="community__receipt-line">
+              <dt>{{ line.item }}</dt>
+              <dd class="community__receipt-detail">{{ line.detail }}</dd>
+              <dd class="community__receipt-price">{{ total }}</dd>
+            </div>
+          }
+        </dl>
+
+        <p class="community__receipt-total">
+          <span>Total billed</span>
+          <span>{{ total }}</span>
+        </p>
+        <p class="community__receipt-paid">{{ paidIn }}</p>
+        <p class="community__receipt-thanks" aria-hidden="true">* * * thank you * * *</p>
+      </section>
+    </div>
+  </div>
+
+  <div class="community__story">
+    @for (paragraph of story; track $index) {
+      <p>{{ paragraph }}</p>
+    }
+
+    <p class="community__stack" aria-label="Tech stack">
+      @for (tool of stack; track tool) {
+        <span>{{ tool }}</span>
+      }
+    </p>
+  </div>
+
+  <dl class="community__stats">
+    @for (stat of stats; track stat.label) {
+      <div class="community__stat">
+        <dt class="community__stat-label">{{ stat.label }}</dt>
+        <dd class="community__stat-value">{{ stat.value }}</dd>
+      </div>
+    }
+  </dl>
+
+  <section class="community__pipeline" aria-labelledby="community-pipeline-title">
+    <h3 id="community-pipeline-title" class="community__label">How a change reaches the community</h3>
+    <p class="community__pipeline-note">
+      Every change passes through three GitHub environments, development, test and production, before anyone sees it.
+    </p>
+
+    <ol class="community__steps">
+      <span class="community__runner" aria-hidden="true"><span class="community__runner-dot"></span></span>
+      @for (step of pipeline; track step.title) {
+        <li class="community__step">
+          <span class="community__step-node" aria-hidden="true"></span>
+          <span class="community__step-index">{{ ($index + 1).toString().padStart(2, '0') }}</span>
+          <span class="community__step-title">{{ step.title }}</span>
+          <span class="community__step-detail">{{ step.detail }}</span>
+          <span class="community__step-env">{{ step.environment }}</span>
+        </li>
+      }
+    </ol>
+  </section>
+
+  <footer class="community__credits">
+    <p class="community__crew">{{ crew }}</p>
+    <a class="community__link" target="_blank" rel="noopener noreferrer" [href]="site.href">
+      {{ site.label }}
+      <span class="community__arrow" aria-hidden="true">↗</span>
+    </a>
+  </footer>
+</div>

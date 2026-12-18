@@ -6,6 +6,7 @@ export const TOOLS_SKILLS: HeroSkill[] = [
   { label: 'GitLab', icon: 'gitlab' },
   { label: 'GitHub Copilot', icon: 'github-copilot' },
   { label: 'ESLint', icon: 'eslint' },
+  { label: 'Nx', icon: 'nx' },
   { label: 'Visual Studio Code', icon: 'visual-studio-code' },
   { label: 'IntelliJ IDEA', icon: 'intellij-idea' },
   { label: 'Jira', icon: 'jira' },

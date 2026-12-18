@@ -1,9 +1,9 @@
 export const ABOUT_EYEBROW = 'About Me';
 
-export const ABOUT_TITLE = 'Frontend developer focused on clean, scalable user interfaces';
+export const ABOUT_TITLE = 'I make complicated software feel simple.';
 
 export const ABOUT_DESCRIPTION =
-  'I am an Angular Frontend Developer with experience building enterprise web applications using Angular, TypeScript, RxJS, and modern UI architecture. I enjoy creating reusable components, improving user experience, and turning complex enterprise workflows into clean, responsive interfaces.';
+  'I’m an Angular developer who builds enterprise web apps with *TypeScript and RxJS*. My favourite part is taking a messy workflow and turning it into *a clean, reusable interface* people don’t have to think about.';
 
 export const ABOUT_SECOND_DESCRIPTION =
-  'My background in Robotics gives me a strong problem-solving mindset, and my frontend experience helps me build practical, maintainable applications that feel simple for users.';
+  'Robotics taught me to think in systems. Frontend work taught me to keep them simple for the people using them.';

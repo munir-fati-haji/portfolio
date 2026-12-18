@@ -1,50 +1,136 @@
 @reference '../../../styles.css';
 
 :host {
-  @apply mx-auto grid w-full max-w-7xl gap-4 overflow-x-hidden px-4 py-8 sm:px-6 sm:py-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-8 lg:px-10 lg:py-12 xl:px-12;
+  @apply block w-full overflow-x-clip;
+
+  background: color-mix(in srgb, var(--mat-sys-primary-container) 35%, var(--mat-sys-surface));
 }
 
-:host > * {
-  min-width: 0;
+.experience__inner {
+  @apply mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-36;
 }
 
-.experience__header {
-  @apply max-w-3xl lg:col-start-1 lg:row-start-1;
+.experience__opening {
+  @apply grid gap-10 lg:grid-cols-[minmax(0,1fr)_16rem] lg:items-end lg:gap-16;
 }
 
-.experience__metrics,
-.experience__grid {
-  @apply grid content-start gap-3;
+.experience__legend {
+  @apply flex flex-wrap gap-x-4 gap-y-2 pt-4 text-[0.6875rem] uppercase leading-4 tracking-[0.16em] lg:flex-col lg:pb-2;
+
+  border-top: 1px solid var(--portfolio-accent-line);
+  color: var(--mat-sys-on-surface-variant);
+  font-family: var(--portfolio-mono-font);
 }
 
-.experience__metrics {
-  @apply grid-cols-2 self-start lg:col-start-1 lg:row-start-2;
-}
-
-.experience__grid {
-  @apply grid-cols-1 md:grid-cols-1 lg:col-start-2 lg:row-span-2 lg:row-start-1 xl:grid-cols-1;
-}
-
-.experience__metrics > mat-card {
-  @apply overflow-hidden;
-}
-
-.experience__metric-content {
-  @apply p-4! lg:p-5!;
-}
-
-.experience__metric-value {
-  @apply text-2xl font-medium leading-7 lg:text-3xl lg:leading-9;
-
+.experience__legend-title {
   color: var(--mat-sys-primary);
 }
 
-.experience__metric-label {
-  @apply mt-1 text-sm leading-5 lg:text-base lg:leading-6;
+.experience__tide {
+  @apply mt-16 grid grid-cols-2 sm:mt-20 lg:mt-24 lg:grid-cols-4;
 
-  color: var(--mat-sys-on-surface-variant);
+  border-block: 1px solid var(--mat-sys-outline-variant);
 }
 
-.experience__card {
-  @apply block;
+.experience__tide-mark {
+  @apply flex min-w-0 flex-col-reverse justify-end gap-3 py-6 pr-3 sm:py-8 lg:px-8 lg:py-10;
+}
+
+.experience__tide-mark:nth-child(even) {
+  @apply pl-4 sm:pl-6;
+
+  border-left: 1px solid var(--mat-sys-outline-variant);
+}
+
+.experience__tide-mark:nth-child(n + 3) {
+  border-top: 1px solid var(--mat-sys-outline-variant);
+}
+
+.experience__tide-value {
+  @apply text-[2rem] leading-none sm:text-[3.25rem] lg:whitespace-nowrap lg:text-[3.5rem] xl:text-[4.25rem];
+
+  color: var(--mat-sys-on-surface);
+  font-family: var(--portfolio-display-font);
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.experience__tide-label {
+  @apply text-[0.625rem] uppercase leading-4 tracking-[0.16em] sm:text-[0.6875rem];
+
+  color: var(--mat-sys-on-surface-variant);
+  font-family: var(--portfolio-mono-font);
+}
+
+.experience__columns {
+  @apply mt-20 hidden grid-cols-[3rem_12rem_minmax(0,1fr)_10rem] gap-x-10 pb-4 text-[0.625rem] uppercase tracking-[0.2em] lg:mt-28 lg:grid;
+
+  color: var(--mat-sys-on-surface-variant);
+  font-family: var(--portfolio-mono-font);
+}
+
+.experience__columns-end {
+  @apply text-right;
+}
+
+.experience__log {
+  @apply mt-16 lg:mt-0;
+
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
+}
+
+.experience__log-item {
+  @apply relative;
+}
+
+.experience__log-item::before {
+  @apply absolute inset-x-0 top-0 h-px;
+
+  content: '';
+  background: var(--mat-sys-outline-variant);
+  transform: scaleX(var(--log-rule, 0));
+  transform-origin: left;
+  transition: transform 1100ms var(--portfolio-ease-out);
+}
+
+.experience__log-item:first-child::before {
+  background: var(--mat-sys-on-surface);
+}
+
+.experience__log-item:nth-child(2)::before {
+  transition-delay: 120ms;
+}
+
+.experience__log-item:nth-child(3)::before {
+  transition-delay: 240ms;
+}
+
+.experience__log-item:nth-child(n + 4)::before {
+  transition-delay: 360ms;
+}
+
+:host(.reveal--visible) .experience__log-item {
+  --log-rule: 1;
+}
+
+@media (width >= 64rem) {
+  .experience__tide-mark:nth-child(n) {
+    @apply pl-8;
+
+    border-top: 0;
+    border-left: 1px solid var(--mat-sys-outline-variant);
+  }
+
+  .experience__tide-mark:first-child {
+    @apply pl-0;
+
+    border-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experience__log-item::before {
+    transform: none;
+    transition: none;
+  }
 }

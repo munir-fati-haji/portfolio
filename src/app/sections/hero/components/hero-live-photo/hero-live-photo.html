@@ -1,0 +1,23 @@
+<img
+  class="hero-live-photo__image"
+  draggable="false"
+  [ngSrc]="photo().src"
+  [width]="photo().width"
+  [height]="photo().height"
+  [priority]="priority()"
+  [alt]="photo().alt" />
+
+@if (photo().video && active()) {
+  <video
+    #video
+    class="hero-live-photo__video"
+    playsinline
+    preload="auto"
+    disablepictureinpicture
+    [muted]="true"
+    [autoplay]="autoplay"
+    [src]="photo().video"
+    (playing)="playing.set(true)"
+    (ended)="playing.set(false)"></video>
+  <span class="hero-live-photo__badge"><span class="hero-live-photo__ring"></span>Live</span>
+}

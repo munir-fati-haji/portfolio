@@ -1,30 +1,68 @@
-<header class="project-dialog__header">
-  <mat-icon aria-hidden="true">{{ project.icon }}</mat-icon>
+<aside class="journal-sheet__spine" aria-hidden="true">
+  <span class="journal-sheet__spine-text">
+    <span class="journal-sheet__spine-time">{{ moment.time }}</span> · {{ moment.label }}
+  </span>
+</aside>
 
-  <p class="project-dialog__company">{{ project.type }}</p>
+<div class="journal-sheet__page">
+  <div class="journal-sheet__bar">
+    <p class="journal-sheet__running-head">{{ moment.label }} / {{ entryNumber }} of {{ entryTotal }}</p>
+    <button class="journal-sheet__close" type="button" mat-dialog-close>
+      Close <span class="journal-sheet__glyph" aria-hidden="true">✕</span>
+    </button>
+  </div>
 
-  <h2 mat-dialog-title>{{ project.title }}</h2>
-</header>
+  <mat-dialog-content class="journal-sheet__content">
+    <header class="journal-sheet__header">
+      <span class="journal-sheet__watermark" aria-hidden="true">{{ entryNumber }}</span>
+      <p class="journal-sheet__kicker">{{ project.type }}</p>
+      <h2 class="journal-sheet__title" mat-dialog-title>{{ project.title }}</h2>
+    </header>
 
-<mat-dialog-content>
-  <p class="project-dialog__summary">{{ project.description }}</p>
+    <div class="journal-sheet__ticket">
+      <p class="journal-sheet__stub">
+        <span class="journal-sheet__stub-label">No.</span>
+        <span class="journal-sheet__stub-number">{{ entryNumber }}</span>
+      </p>
+      <span class="journal-sheet__perforation" aria-hidden="true"></span>
+      <dl class="journal-sheet__facts">
+        <div class="journal-sheet__fact">
+          <dt class="journal-sheet__fact-label">Notes</dt>
+          <dd class="journal-sheet__fact-value">{{ noteCount }}</dd>
+        </div>
+        <div class="journal-sheet__fact">
+          <dt class="journal-sheet__fact-label">Tools</dt>
+          <dd class="journal-sheet__fact-value">{{ toolCount }}</dd>
+        </div>
+      </dl>
+    </div>
 
-  <mat-chip-set aria-label="Project stack">
-    @for (item of project.stack; track item) {
-      <mat-chip>{{ item }}</mat-chip>
-    }
-  </mat-chip-set>
+    <p class="journal-sheet__lead">{{ project.description }}</p>
 
-  <mat-list aria-label="Project impact">
-    @for (item of project.impact; track item) {
-      <mat-list-item>
-        <mat-icon matListItemIcon aria-hidden="true">task_alt</mat-icon>
-        <span matListItemTitle>{{ item }}</span>
-      </mat-list-item>
-    }
-  </mat-list>
-</mat-dialog-content>
+    <h3 class="journal-sheet__label">
+      {{ notesLabel }} <span class="journal-sheet__count" aria-hidden="true">{{ noteCount }}</span>
+    </h3>
+    <ol class="journal-sheet__list">
+      @for (item of project.impact; track item) {
+        <li class="journal-sheet__item">
+          <span class="journal-sheet__number" aria-hidden="true">{{ noteNumber($index) }}</span>
+          <span class="journal-sheet__note">{{ item }}</span>
+        </li>
+      }
+    </ol>
 
-<mat-dialog-actions align="end">
-  <button mat-flat-button mat-dialog-close type="button">Close</button>
-</mat-dialog-actions>
+    <h3 class="journal-sheet__label">{{ stackLabel }}</h3>
+    <p class="journal-sheet__line">
+      @for (item of project.stack; track item) {
+        <span class="journal-sheet__tool">{{ item }}</span>
+        @if (!$last) {
+          <span class="journal-sheet__slash" aria-hidden="true">/</span>
+        }
+      }
+    </p>
+
+    <footer class="journal-sheet__footer">
+      <button class="journal-sheet__back" type="button" mat-dialog-close>← Back to the page</button>
+    </footer>
+  </mat-dialog-content>
+</div>

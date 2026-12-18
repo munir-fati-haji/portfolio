@@ -1,27 +1,45 @@
 @reference '../../../../../../styles.css';
 
-.footer__root {
-  @apply mx-auto mb-4 hidden! min-h-14! max-w-7xl overflow-visible rounded-full border border-solid px-4! py-2! xl:flex!;
+// The page ends at night: the footer continues the contact band.
+:host {
+  @apply block w-full;
 
-  width: calc(100% - 2rem);
+  background: color-mix(in srgb, var(--mat-sys-primary-container) 38%, var(--mat-sys-surface-container-lowest));
+  color: var(--mat-sys-on-surface);
 }
 
-.footer__content {
-  @apply mx-auto flex w-full items-center justify-between gap-3 text-left text-xs;
+.footer__root {
+  @apply mx-auto flex w-full max-w-7xl flex-col gap-4 border-t border-solid px-5 py-6 text-xs sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12;
+
+  border-color: var(--mat-sys-outline-variant);
+  font-family: var(--portfolio-mono-font);
 }
 
 .footer__copyright {
-  color: var(--mat-sys-on-surface-variant);
+  opacity: 0.7;
 }
 
 .footer__links {
-  @apply flex items-center justify-center gap-2 overflow-visible py-1;
+  @apply flex flex-wrap gap-x-6 gap-y-2;
 }
 
 .footer__link {
-  @apply flex! size-10! items-center! justify-center! overflow-visible! rounded-full! p-0! leading-none!;
+  @apply relative uppercase no-underline tracking-[0.16em];
+
+  color: inherit;
 }
 
-.footer__icon {
-  @apply block! size-5! leading-none!;
+.footer__link::after {
+  @apply absolute inset-x-0 -bottom-1 h-px;
+
+  content: '';
+  background: var(--portfolio-accent-line);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 300ms var(--portfolio-ease-out);
+}
+
+.footer__link:hover::after,
+.footer__link:focus-visible::after {
+  transform: scaleX(1);
 }

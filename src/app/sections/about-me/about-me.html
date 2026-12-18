@@ -1,14 +1,39 @@
-<app-section-container>
-  <app-about-intro
-    class="about-me__intro"
-    [eyebrow]="eyebrow"
-    [title]="title"
-    [description]="description"
-    [secondDescription]="secondDescription" />
+<div class="about-me__inner">
+  <app-section-header class="about-me__header" [eyebrow]="eyebrow" [title]="title" [description]="description" />
 
-  <app-about-skills class="about-me__skills" [skills]="skills" />
+  <blockquote class="about-me__quote">
+    <p>{{ secondDescription }}</p>
+  </blockquote>
 
-  <button mat-flat-button type="button" class="about-me__actions" routerLink="/projects">View My Work</button>
+  <section class="about-me__strengths" aria-labelledby="about-strengths-title">
+    <h3 id="about-strengths-title" class="about-me__label">Four things I bring</h3>
 
-  <app-about-highlights class="about-me__highlights" [highlights]="highlights" />
-</app-section-container>
+    <ol class="about-me__list">
+      @for (highlight of highlights; track highlight.title) {
+        <li class="about-me__item">
+          <span class="about-me__index">{{ ($index + 1).toString().padStart(2, '0') }}</span>
+          <h4 class="about-me__item-title">{{ highlight.title }}</h4>
+          <p class="about-me__item-text">{{ highlight.description }}</p>
+        </li>
+      }
+    </ol>
+  </section>
+
+  <section class="about-me__tools" aria-labelledby="about-tools-title">
+    <h3 id="about-tools-title" class="about-me__label">On my desk, every day</h3>
+
+    <p class="about-me__tool-line">
+      @for (skill of skills; track skill) {
+        <span class="about-me__tool">{{ skill }}</span>
+        @if (!$last) {
+          <span class="about-me__slash" aria-hidden="true">/</span>
+        }
+      }
+    </p>
+
+    <a class="about-me__link" routerLink="/projects">
+      See what I've built
+      <span class="about-me__arrow" aria-hidden="true">→</span>
+    </a>
+  </section>
+</div>

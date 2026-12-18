@@ -29,7 +29,7 @@
 }
 
 .chip-button--active {
-  background: color-mix(in srgb, var(--mat-sys-primary) 74%, transparent) !important;
+  background: var(--mat-sys-primary) !important;
   color: var(--mat-sys-on-primary);
 }
 

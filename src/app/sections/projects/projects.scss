@@ -1,17 +1,44 @@
 @reference '../../../styles.css';
 
+/* The Index: selected work set as a numbered, ruled contents page. */
 :host {
-  @apply mx-auto grid w-full max-w-7xl grid-cols-1 gap-4 overflow-x-hidden px-4 py-8 sm:px-6 sm:py-10 lg:grid-cols-2 lg:gap-5 lg:px-10 lg:py-12 xl:px-12;
+  @apply block w-full;
+
+  background: var(--mat-sys-surface);
 }
 
-:host > * {
-  min-width: 0;
+.projects__inner {
+  @apply mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-36;
 }
 
-.projects__header {
-  @apply max-w-3xl lg:col-span-2;
+.projects__opening {
+  @apply grid gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end;
 }
 
-.projects__card {
-  @apply block h-full w-full;
+.projects__tally {
+  @apply flex items-baseline gap-3 text-[0.6875rem] uppercase tracking-[0.24em];
+
+  color: var(--mat-sys-on-surface-variant);
+  font-family: var(--portfolio-mono-font);
+}
+
+.projects__tally-label {
+  @apply pr-3;
+
+  border-right: 1px solid var(--mat-sys-outline-variant);
+}
+
+.projects__tally-count {
+  color: var(--portfolio-accent-line);
+  font-variant-numeric: tabular-nums;
+}
+
+.projects__index {
+  @apply mt-16 sm:mt-24;
+
+  border-top: 1px solid var(--mat-sys-on-surface);
+}
+
+.projects__item {
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
 }

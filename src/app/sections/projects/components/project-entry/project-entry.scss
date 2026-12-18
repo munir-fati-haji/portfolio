@@ -1,0 +1,186 @@
+@reference '../../../../../styles.css';
+
+/* One line of the index: an oversized number, the title set big, and the
+   notes beside it. The whole line opens the project's field notes. */
+.project-entry {
+  @apply relative grid grid-cols-[auto_minmax(0,1fr)] items-end gap-x-5 gap-y-6 py-12 sm:gap-x-8 sm:py-16 lg:grid-cols-[minmax(0,2fr)_minmax(0,6fr)_minmax(0,4fr)] lg:items-start lg:gap-x-12 lg:py-20;
+
+  grid-template-areas:
+    'number type'
+    'title title'
+    'notes notes';
+}
+
+.project-entry__number {
+  @apply grid overflow-hidden;
+
+  color: var(--mat-sys-primary);
+  font-family: var(--portfolio-display-font);
+  font-size: clamp(4.5rem, 2.4rem + 7.5vw, 11rem);
+  font-variant-numeric: tabular-nums;
+  grid-area: number;
+  line-height: 0.85;
+}
+
+.project-entry__digits,
+.project-entry__arrow {
+  grid-area: 1 / 1;
+  transition: transform var(--portfolio-duration) var(--portfolio-ease-out);
+}
+
+.project-entry__arrow {
+  color: var(--portfolio-accent-line);
+  transform: translateY(105%);
+}
+
+.project-entry__type {
+  @apply pb-1 text-[0.6875rem] uppercase tracking-[0.26em] sm:text-xs;
+
+  color: var(--mat-sys-primary);
+  font-family: var(--portfolio-mono-font);
+  grid-area: type;
+}
+
+.project-entry__title {
+  @apply min-w-0;
+
+  color: var(--mat-sys-on-surface);
+  font-family: var(--portfolio-display-font);
+  font-size: clamp(2.25rem, 1.4rem + 3.4vw, 4.5rem);
+  font-weight: 400;
+  grid-area: title;
+  hyphens: auto;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  overflow-wrap: break-word;
+}
+
+/* The underline that draws in under the title. */
+.project-entry__rule {
+  @apply mt-6 block h-0.5 w-24;
+
+  background: var(--portfolio-accent-line);
+  transform: scaleX(0.35);
+  transform-origin: left center;
+  transition: transform var(--portfolio-duration) var(--portfolio-ease-out);
+}
+
+.project-entry__open {
+  @apply cursor-pointer border-0 bg-transparent p-0 text-left;
+
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+/* Stretch the title's button over the whole line so the line is the target. */
+.project-entry__open::after {
+  @apply absolute inset-0;
+
+  content: '';
+}
+
+.project-entry__notes {
+  @apply min-w-0;
+
+  grid-area: notes;
+}
+
+.project-entry__description {
+  @apply max-w-md text-base leading-7;
+
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.project-entry__stack {
+  @apply mt-6 flex flex-wrap gap-x-2.5 gap-y-1 text-xs uppercase leading-6 tracking-[0.08em];
+
+  color: var(--mat-sys-on-surface);
+  font-family: var(--portfolio-mono-font);
+}
+
+.project-entry__stack-item:not(:last-child)::after {
+  @apply pl-2.5;
+
+  color: var(--portfolio-accent-line);
+  content: '/' / '';
+}
+
+.project-entry__title-text {
+  @apply inline-block;
+
+  transition: transform var(--portfolio-duration) var(--portfolio-ease-out);
+}
+
+// A real button of its own, above the stretched title button.
+.project-entry__cue {
+  @apply relative z-10 mt-8 inline-flex min-h-11 cursor-pointer items-center gap-2 border-0 border-b border-solid bg-transparent p-0 text-xs uppercase tracking-[0.2em];
+
+  border-color: var(--mat-sys-primary);
+  color: var(--mat-sys-primary);
+  font-family: var(--portfolio-mono-font);
+}
+
+.project-entry__cue-arrow {
+  transition: transform 400ms var(--portfolio-ease-out);
+}
+
+@media (width >= 64rem) {
+  .project-entry {
+    grid-template-areas:
+      'number type notes'
+      'number title notes';
+    grid-template-rows: auto 1fr;
+  }
+
+  .project-entry__notes {
+    @apply pt-7;
+  }
+}
+
+/* The signature moment: the number gives way to an arrow, the title steps
+   forward and its gold underline draws out to full length. */
+@media (hover: hover) {
+  .project-entry:hover .project-entry__digits {
+    transform: translateY(-105%);
+  }
+
+  .project-entry:hover .project-entry__arrow {
+    transform: none;
+  }
+
+  .project-entry:hover .project-entry__title-text {
+    transform: translateX(0.75rem);
+  }
+
+  .project-entry:hover .project-entry__rule {
+    transform: scaleX(1);
+  }
+
+  .project-entry:hover .project-entry__cue-arrow {
+    transform: translateX(0.375rem);
+  }
+}
+
+.project-entry:focus-within .project-entry__digits {
+  transform: translateY(-105%);
+}
+
+.project-entry:focus-within .project-entry__arrow {
+  transform: none;
+}
+
+.project-entry:focus-within .project-entry__rule {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-entry__digits,
+  .project-entry__arrow,
+  .project-entry__title,
+  .project-entry__title-text,
+  .project-entry__rule,
+  .project-entry__cue-arrow {
+    transition: none;
+  }
+}

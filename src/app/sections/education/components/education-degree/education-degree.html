@@ -1,0 +1,21 @@
+<article class="education-degree" [class.education-degree--mirrored]="mirrored()">
+  <p class="education-degree__date">
+    <span class="education-degree__date-label">Completed</span>
+    <span class="education-degree__year">{{ endYear() }}</span>
+    <span class="education-degree__range">{{ period() }}</span>
+  </p>
+
+  <div class="education-degree__body">
+    <p class="education-degree__level">{{ level() }}</p>
+    <h3 class="education-degree__subject">{{ subject() }}</h3>
+    <p class="education-degree__school">{{ education().school }} · {{ education().location }}</p>
+    <p class="education-degree__description">{{ education().description }}</p>
+
+    <div class="education-degree__footer">
+      <p class="education-degree__grade">{{ education().grade }}</p>
+      <button type="button" class="education-degree__open" (click)="openDetails()">
+        More about this degree <span class="education-degree__arrow" aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+</article>

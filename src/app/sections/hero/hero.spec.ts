@@ -1,17 +1,16 @@
 import { MockBuilder, MockRender, ngMocks } from 'ng-mocks';
 
 import { SectionContainer } from '@shared/components/section-container/section-container';
-import { HeroCodeCard } from './components/hero-code-card/hero-code-card';
 import { HeroIntro } from './components/hero-intro/hero-intro';
+import { HeroPostcard } from './components/hero-postcard/hero-postcard';
 import { SKILL_GROUPS } from './components/hero-intro/data/hero-skills-group';
 import { HeroStats } from './components/hero-stats/hero-stats';
-import { HERO_CODE_SNIPPET } from './data/hero-code-snippet';
 import { HERO_DESCRIPTION, HERO_NAME, HERO_ROLE } from './data/hero-profile';
 import { HERO_STATS } from './data/hero-stats';
 import { Hero } from './hero';
 
 describe('Hero', () => {
-  beforeEach(() => MockBuilder(Hero).mock(SectionContainer).mock(HeroIntro).mock(HeroCodeCard).mock(HeroStats));
+  beforeEach(() => MockBuilder(Hero).mock(SectionContainer).mock(HeroIntro).mock(HeroPostcard).mock(HeroStats));
 
   it('passes profile details to the intro', () => {
     MockRender(Hero);
@@ -24,10 +23,15 @@ describe('Hero', () => {
     expect(ngMocks.input(intro, 'skills')).toEqual(SKILL_GROUPS);
   });
 
-  it('passes code and stats to the feature panel', () => {
+  it('pins the postcard over the sea', () => {
     MockRender(Hero);
 
-    expect(ngMocks.input(ngMocks.find(HeroCodeCard), 'code')).toBe(HERO_CODE_SNIPPET);
+    expect(ngMocks.findAll(HeroPostcard)).toHaveLength(1);
+  });
+
+  it('passes the stats along', () => {
+    MockRender(Hero);
+
     expect(ngMocks.input(ngMocks.find(HeroStats), 'stats')).toEqual(HERO_STATS);
   });
 });

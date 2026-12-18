@@ -1,21 +1,20 @@
-<mat-toolbar class="navbar__root">
+<header class="navbar__root">
   <div class="navbar__layout">
-    <button mat-stroked-button class="navbar__brand" type="button" routerLink="/" aria-label="Go to home">
-      {{ brand }}
-    </button>
+    <a class="navbar__brand" routerLink="/" aria-label="Go to home">
+      {{ brand }}<span class="navbar__brand-dot" aria-hidden="true">.</span>
+    </a>
 
     <nav aria-label="Primary navigation" class="navbar__nav">
       @for (link of links; track link.label) {
-        <button
-          mat-stroked-button
+        <a
           class="navbar__nav-link"
           routerLinkActive="navbar__nav-link--active"
-          type="button"
+          ariaCurrentWhenActive="page"
           [class.navbar__nav-link--active]="isActive(link.route)"
           [routerLinkActiveOptions]="{ exact: link.route === '/' }"
           [routerLink]="link.route">
           {{ link.label }}
-        </button>
+        </a>
       }
     </nav>
 
@@ -29,6 +28,6 @@
       <mat-icon>{{ themeService.toggleIcon() }}</mat-icon>
     </button>
   </div>
-</mat-toolbar>
+</header>
 
 <app-mobile-navbar [links]="links" />

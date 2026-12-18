@@ -4,7 +4,6 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { MatToolbarModule } from '@angular/material/toolbar';
 import { ActiveSectionService } from '@core/services/active-section/active-section.service';
 import { ThemeService } from '@core/services/theme/theme.service';
 import { MobileNavbar } from './components/mobile-navbar/mobile-navbar';
@@ -13,15 +12,7 @@ import { NAVBAR_LINKS } from './data/navbar-links';
 
 @Component({
   selector: 'app-navbar',
-  imports: [
-    MatToolbarModule,
-    RouterLink,
-    RouterLinkActive,
-    MatButtonModule,
-    MatIconModule,
-    MatTooltipModule,
-    MobileNavbar,
-  ],
+  imports: [RouterLink, RouterLinkActive, MatButtonModule, MatIconModule, MatTooltipModule, MobileNavbar],
   templateUrl: './navbar.html',
   styleUrl: './navbar.scss',
 })

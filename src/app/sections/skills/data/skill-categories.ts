@@ -47,6 +47,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       { name: 'Signals', icon: 'bolt', level: 'Strong' },
       { name: 'Standalone Components', icon: 'view_module', level: 'Strong' },
       { name: 'Lazy Loading', icon: 'speed', level: 'Strong' },
+      { name: 'Nx', icon: 'account_tree', level: 'Practical' },
       { name: 'ESLint', icon: 'rule', level: 'Strong' },
       { name: 'Stylelint', icon: 'rule_settings', level: 'Strong' },
       { name: 'Unit Testing', icon: 'science', level: 'Strong' },

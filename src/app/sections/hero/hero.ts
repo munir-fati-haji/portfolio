@@ -1,16 +1,15 @@
 import { Component } from '@angular/core';
 import { HeroIntro } from './components/hero-intro/hero-intro';
-import { HeroCodeCard } from './components/hero-code-card/hero-code-card';
+import { HeroPostcard } from './components/hero-postcard/hero-postcard';
 import { HeroStats } from './components/hero-stats/hero-stats';
 import { SKILL_GROUPS } from './components/hero-intro/data/hero-skills-group';
 import { SectionContainer } from '@shared/components/section-container/section-container';
-import { HERO_CODE_SNIPPET } from './data/hero-code-snippet';
 import { HERO_DESCRIPTION, HERO_NAME, HERO_ROLE } from './data/hero-profile';
 import { HERO_STATS } from './data/hero-stats';
 
 @Component({
   selector: 'app-hero',
-  imports: [HeroIntro, HeroCodeCard, HeroStats, SectionContainer],
+  imports: [HeroIntro, HeroPostcard, HeroStats, SectionContainer],
   templateUrl: './hero.html',
   styleUrl: './hero.scss',
 })
@@ -20,5 +19,4 @@ export class Hero {
   protected readonly description = HERO_DESCRIPTION;
   protected readonly skills = SKILL_GROUPS;
   protected readonly stats = HERO_STATS;
-  protected readonly codeSnippet = HERO_CODE_SNIPPET;
 }

@@ -39,6 +39,7 @@ describe('Content', () => {
       'projects',
       'working-on',
       'case-study',
+      'community',
       'contact',
     ]);
   });
