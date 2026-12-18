@@ -79,6 +79,8 @@
 
 :host(.horizon-scene--sunset) {
   @include scene-tokens(sunset);
+
+  --horizon-top: var(--horizon-zenith);
 }
 
 // The sky bleeds to the viewport edges; its frame lines up with the page.
@@ -88,12 +90,12 @@
   inset: 0 calc(50% - 50vw) var(--horizon-sea-height, 5rem);
   padding-inline: calc(50vw - 50%);
   background: radial-gradient(
-    ellipse 150% 100% at 50% 100%,
+    ellipse 150% 110% at var(--horizon-sun-x, 70%) 100%,
     var(--horizon-horizon) 0%,
-    var(--horizon-low) 16%,
-    var(--horizon-mid) 42%,
-    var(--horizon-zenith) 72%,
-    var(--mat-sys-surface) 100%
+    var(--horizon-low) 12%,
+    var(--horizon-mid) 32%,
+    var(--horizon-zenith) 66%,
+    var(--horizon-top, var(--mat-sys-surface)) 100%
   );
 }
 
@@ -107,10 +109,19 @@
 
 .horizon-scene__dusk--sky {
   background: radial-gradient(
-    ellipse 150% 100% at 50% 100%,
-    color-mix(in srgb, var(--horizon-dusk) 55%, transparent) 0%,
-    var(--horizon-dusk) 55%,
-    color-mix(in srgb, var(--horizon-dusk) 0%, transparent) 100%
+    ellipse 150% 110% at var(--horizon-sun-x, 70%) 100%,
+    color-mix(in srgb, var(--horizon-dusk) 0%, transparent) 0%,
+    color-mix(in srgb, var(--horizon-dusk) 45%, transparent) 20%,
+    color-mix(in srgb, var(--horizon-dusk) 85%, transparent) 45%,
+    var(--horizon-dusk) 75%
+  );
+}
+
+.horizon-scene__dusk--sea {
+  background: radial-gradient(
+    ellipse 45% 100% at var(--horizon-sun-x, 70%) 0%,
+    color-mix(in srgb, var(--horizon-dusk) 10%, transparent) 0%,
+    var(--horizon-dusk) 100%
   );
 }
 
@@ -129,7 +140,8 @@
   background: radial-gradient(
     circle closest-side,
     var(--horizon-sun-core) 0%,
-    var(--horizon-sun-core) 11%,
+    var(--horizon-sun-core) 8%,
+    color-mix(in srgb, var(--horizon-sun-core) 55%, var(--horizon-sun-edge)) 15%,
     var(--horizon-sun-edge) 19.6%,
     color-mix(in srgb, var(--horizon-glow) 55%, transparent) 20.4%,
     color-mix(in srgb, var(--horizon-glow) 26%, transparent) 30%,
@@ -144,9 +156,9 @@
   @apply absolute block rounded-full;
 
   content: '';
-  inset: -70%;
+  inset: -60% -170%;
   background: radial-gradient(
-    circle closest-side,
+    closest-side,
     color-mix(in srgb, var(--horizon-glow) 38%, transparent) 0%,
     color-mix(in srgb, var(--horizon-glow) 14%, transparent) 45%,
     color-mix(in srgb, var(--horizon-glow) 0%, transparent) 100%
@@ -160,11 +172,15 @@
   inset: auto calc(50% - 50vw) 0;
   height: var(--horizon-sea-height, 5rem);
   padding-inline: calc(50vw - 50%);
-  background: radial-gradient(
-    ellipse 140% 260% at 50% 0%,
-    var(--horizon-sea-top) 0%,
-    var(--horizon-sea-deep) 100%
-  );
+
+  // The water mirrors the warm sky low on the horizon, under the sun.
+  background:
+    radial-gradient(
+      ellipse 40% 90% at var(--horizon-sun-x, 70%) 0%,
+      color-mix(in srgb, var(--horizon-horizon) 50%, transparent) 0%,
+      color-mix(in srgb, var(--horizon-horizon) 0%, transparent) 100%
+    ),
+    radial-gradient(ellipse 140% 260% at 50% 0%, var(--horizon-sea-top) 0%, var(--horizon-sea-deep) 100%);
 }
 
 .horizon-scene__sea::before {
@@ -270,33 +286,32 @@ $x-jitter: -4%, 5%, -2%, 3%, -6%, 2%, 6%, -3%, 1%, -5%, 4%, -1%, 5%, -4%, 2%, -2
 
 :host(.horizon-scene--sunset) .horizon-scene__sun {
   transform: translateY(calc(var(--sun) * -0.85));
-  transition: transform 7.5s cubic-bezier(0.45, 0, 0.4, 1) 600ms;
 }
 
 :host(.horizon-scene--sunset) .horizon-scene__reflection {
   opacity: 1;
-  transition: opacity 5s ease-in 2.5s;
 }
 
-:host(.horizon-scene--sunset) .horizon-scene__dusk--sky,
-:host(.horizon-scene--sunset) .horizon-scene__dusk--sea {
-  transition: opacity 6s ease-in-out 4s;
-}
-
+// Transitions live on the setting state only, so leaving resets at once
+// and coming back plays the whole sunset again.
 :host(.horizon-scene--setting) .horizon-scene__sun {
   transform: translateY(calc(var(--sun) * 0.8)) scaleY(0.88);
+  transition: transform 7.5s cubic-bezier(0.45, 0, 0.4, 1) 600ms;
 }
 
 :host(.horizon-scene--setting) .horizon-scene__reflection {
   opacity: 0.08;
+  transition: opacity 5s ease-in 2.5s;
 }
 
 :host(.horizon-scene--setting) .horizon-scene__dusk--sky {
-  opacity: 0.55;
+  opacity: 0.92;
+  transition: opacity 6s ease-in-out 4s;
 }
 
 :host(.horizon-scene--setting) .horizon-scene__dusk--sea {
-  opacity: 0.4;
+  opacity: 0.6;
+  transition: opacity 6s ease-in-out 4s;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -312,10 +327,10 @@ $x-jitter: -4%, 5%, -2%, 3%, -6%, 2%, 6%, -3%, 1%, -5%, 4%, -1%, 5%, -4%, 2%, -2
     animation-delay: 0ms;
   }
 
-  :host(.horizon-scene--sunset) .horizon-scene__sun,
-  :host(.horizon-scene--sunset) .horizon-scene__reflection,
-  :host(.horizon-scene--sunset) .horizon-scene__dusk--sky,
-  :host(.horizon-scene--sunset) .horizon-scene__dusk--sea {
+  :host(.horizon-scene--setting) .horizon-scene__sun,
+  :host(.horizon-scene--setting) .horizon-scene__reflection,
+  :host(.horizon-scene--setting) .horizon-scene__dusk--sky,
+  :host(.horizon-scene--setting) .horizon-scene__dusk--sea {
     transition: none;
   }
 

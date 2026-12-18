@@ -1,8 +1,12 @@
 import { afterNextRender, DestroyRef, Directive, ElementRef, inject, signal } from '@angular/core';
 
+const REVEAL_AT = 0.08;
+
 /**
- * Lets a section rise into view the first time it scrolls into the viewport.
- * Its direct children follow one after another (see `.reveal` in styles.css).
+ * Lets a section rise into view every time it scrolls into the viewport. Once
+ * it is fully out of view it resets, so the entrance plays again on the way
+ * back. Its direct children follow one after another (see `.reveal` in
+ * styles.css).
  */
 @Directive({
   selector: '[appReveal]',
@@ -32,12 +36,15 @@ export class RevealDirective {
 
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          this.isVisible.set(true);
-          observer.disconnect();
+        for (const entry of entries) {
+          if (entry.isIntersecting && entry.intersectionRatio >= REVEAL_AT) {
+            this.isVisible.set(true);
+          } else if (!entry.isIntersecting) {
+            this.isVisible.set(false);
+          }
         }
       },
-      { threshold: 0.08, rootMargin: '0px 0px -6% 0px' },
+      { threshold: [0, REVEAL_AT], rootMargin: '0px 0px -6% 0px' },
     );
 
     observer.observe(this.element.nativeElement);

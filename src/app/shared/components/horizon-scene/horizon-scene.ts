@@ -2,12 +2,14 @@ import { afterNextRender, Component, DestroyRef, ElementRef, inject, input, sign
 import { HorizonVariant } from './models/horizon-variant.model';
 
 const STREAK_COUNT = 16;
+const PLAY_AT = 0.3;
 
 /**
  * A realistic sky and sea: a glowing sun on the horizon and broken streaks
- * of light on the water. The sunrise plays once the scene is in view; the
- * sunset waits until the visitor scrolls to it, then the sun goes down and
- * the sky dims.
+ * of light on the water. The sunrise plays each time the scene comes into
+ * view; the sunset waits until the visitor scrolls to it, then the sun goes
+ * down and the sky dims. Once the scene is fully out of view it resets, so
+ * coming back plays it again.
  *
  * The parent places it: it fills its positioned container, bleeds to the
  * viewport edges, and reads --horizon-sea-height, --horizon-sun-size and
@@ -39,12 +41,15 @@ export class HorizonScene {
     afterNextRender(() => {
       const observer = new IntersectionObserver(
         (entries) => {
-          if (entries.some((entry) => entry.isIntersecting)) {
-            this.visible.set(true);
-            observer.disconnect();
+          for (const entry of entries) {
+            if (entry.isIntersecting && entry.intersectionRatio >= PLAY_AT) {
+              this.visible.set(true);
+            } else if (!entry.isIntersecting) {
+              this.visible.set(false);
+            }
           }
         },
-        { threshold: 0.3 },
+        { threshold: [0, PLAY_AT] },
       );
 
       observer.observe(this.element.nativeElement);
