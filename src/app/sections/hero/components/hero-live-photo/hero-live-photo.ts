@@ -13,6 +13,7 @@ import { HeroPostcardPhoto } from '../../models/hero-postcard-photo.model';
   styleUrl: './hero-live-photo.scss',
   host: {
     '[class.hero-live-photo--playing]': 'playing()',
+    '[class.hero-live-photo--active]': 'active()',
     '(mouseenter)': 'replay()',
   },
 })

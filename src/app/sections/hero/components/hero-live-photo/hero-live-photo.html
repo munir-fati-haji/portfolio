@@ -1,4 +1,13 @@
 <img
+  class="hero-live-photo__glow"
+  alt=""
+  aria-hidden="true"
+  draggable="false"
+  [ngSrc]="photo().src"
+  [width]="photo().width"
+  [height]="photo().height"
+  [priority]="priority()" />
+<img
   class="hero-live-photo__image"
   draggable="false"
   [ngSrc]="photo().src"

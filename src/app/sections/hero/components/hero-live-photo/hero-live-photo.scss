@@ -11,7 +11,27 @@
 }
 
 :host {
-  @apply relative block;
+  @apply relative isolate block;
+}
+
+// The shadow is a blurred copy of the photo itself, so it glows in the
+// photo's own colours: blue under the sea, orange under a sunset.
+.hero-live-photo__glow {
+  @apply pointer-events-none absolute block size-full;
+
+  inset: 0;
+  z-index: -1;
+  filter: blur(2.25rem) saturate(1.6);
+  opacity: 0.45;
+  transform: translateY(5%) scale(0.98);
+  transition:
+    opacity 500ms ease,
+    transform 600ms var(--portfolio-ease-out);
+}
+
+:host(.hero-live-photo--active) .hero-live-photo__glow {
+  opacity: 0.9;
+  transform: translateY(7%) scale(1.04);
 }
 
 // The photo keeps its own shape; it only shrinks to fit the stack.

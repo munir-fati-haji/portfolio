@@ -79,18 +79,16 @@
   touch-action: pan-y;
 }
 
-// Each card is a polaroid: white border, image, room at the bottom.
+// Each card is just the photo; its shadow comes from the photo's own colours.
 .hero-postcard__card {
-  @apply relative col-start-1 row-start-1 m-0 block max-w-full cursor-pointer border border-solid p-2.5 pb-8 sm:p-3 sm:pb-10;
+  @apply relative col-start-1 row-start-1 m-0 block max-w-full cursor-pointer border-0 bg-transparent p-0;
 
   z-index: 0;
-  border-color: var(--mat-sys-outline-variant);
-  background: var(--mat-sys-surface-container-lowest);
   opacity: 0;
   transition:
     transform 600ms var(--portfolio-ease-spring),
     opacity 400ms ease,
-    border-color 300ms ease;
+    filter 500ms ease;
 }
 
 .hero-postcard__card:focus-visible {
@@ -107,12 +105,14 @@
 .hero-postcard__card--depth-1 {
   z-index: 4;
   opacity: 1;
+  filter: blur(4px) saturate(0.85);
   transform: translate(0.9rem, 0.4rem) rotate(3deg);
 }
 
 .hero-postcard__card--depth-2 {
   z-index: 3;
   opacity: 1;
+  filter: blur(6px) saturate(0.8);
   transform: translate(-0.7rem, 0.8rem) rotate(-5deg);
 }
 
@@ -123,7 +123,6 @@
 
 // Hover: the top card lifts and straightens, the next one peeks out.
 .hero-postcard__stack:hover .hero-postcard__card--depth-0 {
-  border-color: var(--mat-sys-primary);
   transform: translateY(-0.5rem) rotate(0deg);
 }
 
@@ -199,6 +198,15 @@
 @media (width >= 40rem) {
   .hero-postcard__stack {
     --postcard-photo-max-height: 27rem;
+  }
+}
+
+// On wide screens the stack reaches 2rem past its column on each side,
+// so landscape photos get more width.
+@media (width >= 64rem) {
+  .hero-postcard__stack {
+    width: calc(100% + 4rem);
+    margin-inline: -2rem;
   }
 }
 
